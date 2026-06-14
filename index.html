@@ -1,0 +1,3055 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E-Portofolio PPG | Muhammad Farhan Said</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,300&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1612;
+    --ink-soft: #2e313d;
+    --ink-muted: #66677a;
+    --cream: #efeff9;
+    --cream-dark: #dee4f0;
+    --warm-white: #f6fafd;
+    --gold: #57adb0;
+    --gold-light: #78bed4;
+    --gold-pale: #d7eaf5;
+    --teal: #6b2d2d;
+    --teal-light: #9b4a4a;
+    --teal-pale: #e0f0f0;
+    --red-accent: #3a8b52;
+    --dark-tosca: #024444;
+    --border: rgba(87, 151, 176, 0.25);
+    --shadow-soft: 0 4px 24px rgba(26, 22, 18, 0.08);
+    --shadow-card: 0 2px 12px rgba(26, 22, 18, 0.06);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Source Serif 4', Georgia, serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.75;
+    font-size: 16px;
+    overflow-x: hidden;
+  }
+
+  /* ===== NAVIGATION ===== */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    background: rgba(242, 239, 249, 0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+    transition: box-shadow 0.3s;
+  }
+
+  nav.scrolled { box-shadow: var(--shadow-soft); }
+
+  .nav-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--teal);
+    letter-spacing: 0.02em;
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 0;
+    list-style: none;
+  }
+
+  .nav-links a {
+    display: block;
+    padding: 0 0.9rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    text-decoration: none;
+    transition: color 0.2s;
+    line-height: 60px;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+  .nav-links a.active { color: var(--teal); border-bottom: 2px solid var(--teal); }
+
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 4px;
+  }
+  .hamburger span {
+    display: block; width: 22px; height: 2px;
+    background: var(--ink-soft); border-radius: 2px;
+    transition: 0.3s;
+  }
+
+  /* ===== HERO ===== */
+  #beranda {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding-top: 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 80% at 70% 50%, rgba(45, 107, 107, 0.07) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 20% 80%, rgba(176, 141, 87, 0.08) 0%, transparent 60%);
+  }
+
+  .hero-decoration {
+    position: absolute;
+    top: 80px; right: 0;
+    width: 45%;
+    height: calc(100% - 80px);
+    background: var(--cream-dark);
+    clip-path: polygon(8% 0%, 100% 0%, 100% 100%, 0% 100%);
+    z-index: 0;
+  }
+
+  .hero-deco-pattern {
+    position: absolute;
+    top: 80px; right: 0;
+    width: 45%;
+    height: calc(100% - 80px);
+    z-index: 1;
+    opacity: 0.06;
+    background-image: repeating-linear-gradient(
+      45deg,
+      var(--gold) 0px, var(--gold) 1px,
+      transparent 1px, transparent 12px
+    );
+    clip-path: polygon(8% 0%, 100% 0%, 100% 100%, 0% 100%);
+  }
+
+  .hero-content {
+    padding: 4rem 3rem 4rem 5rem;
+    position: relative;
+    z-index: 2;
+    animation: fadeInLeft 0.9s ease both;
+  }
+
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-top: 1.5rem;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .hero-eyebrow::after {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 4vw, 3.4rem);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--ink);
+    margin-bottom: 0.5rem;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--teal);
+  }
+
+  .hero-subtitle {
+    font-size: 1.05rem;
+    color: var(--ink-muted);
+    margin: 1.25rem 0 2rem;
+    font-weight: 300;
+    max-width: 420px;
+    line-height: 1.8;
+  }
+
+  .hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .tag {
+    background: var(--gold-pale);
+    color: var(--ink-soft);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.75rem;
+    border-radius: 2px;
+    border: 1px solid var(--border);
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: var(--teal);
+    color: white;
+    padding: 0.75rem 1.75rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 3px;
+    transition: background 0.2s, transform 0.2s;
+  }
+
+  .hero-cta:hover { background: var(--teal-light); transform: translateY(-1px); }
+
+  .hero-visual {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 4rem 4rem 4rem 2rem;
+    animation: fadeInRight 0.9s ease 0.2s both;
+  }
+
+  .profile-frame {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.9rem;
+  }
+
+  .profile-photo-placeholder {
+    width: 280px;
+    height: 340px;
+    background: linear-gradient(135deg, var(--teal) 0%, var(--teal-light) 100%);
+    border-radius: 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-family: 'Playfair Display', serif;
+    box-shadow: 12px 12px 0 var(--gold-pale), 12px 12px 0 1px var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .profile-photo-placeholder::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      -45deg,
+      rgba(255,255,255,0.03) 0px,
+      rgba(255,255,255,0.03) 1px,
+      transparent 1px,
+      transparent 14px
+    );
+  }
+
+  .profile-photo-placeholder svg {
+    width: 80px;
+    height: 80px;
+    opacity: 0.6;
+    margin-bottom: 1rem;
+  }
+
+  .profile-photo-placeholder p {
+    font-size: 0.8rem;
+    opacity: 0.7;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.05em;
+  }
+
+  .profile-card-info {
+    position: static;
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    padding: 0.9rem 1.1rem;
+    border-radius: 4px;
+    box-shadow: var(--shadow-card);
+    min-width: 180px;
+    width: 100%;
+    max-width: 280px;
+    text-align: center;
+  }
+
+  .profile-card-info .name {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 0.2rem;
+  }
+
+  .profile-card-info .role {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    color: var(--teal);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .stat-badge {
+    position: static;
+    background: var(--gold);
+    color: white;
+    padding: 0.5rem 0.8rem;
+    border-radius: 3px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    align-self: center;
+  }
+
+  .profile-photo-drive {
+    width: 280px;
+    height: 340px;
+    background: linear-gradient(135deg, var(--warm-white) 0%, #fbf7ef 100%);
+    border-radius: 4px;
+    padding: 0.85rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    box-shadow: 12px 12px 0 var(--gold-pale), 12px 12px 0 1px var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .profile-photo-drive::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      -45deg,
+      rgba(255,255,255,0.03) 0px,
+      rgba(255,255,255,0.03) 1px,
+      transparent 1px,
+      transparent 14px
+    );
+    pointer-events: none;
+  }
+
+  .profile-photo-link {
+    flex: 1;
+    display: block;
+    position: relative;
+    z-index: 1;
+    text-decoration: none;
+  }
+
+  .profile-photo-frame {
+    width: 100%;
+    height: 100%;
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: linear-gradient(135deg, rgba(45, 107, 107, 0.12), rgba(176, 141, 87, 0.10)), var(--cream-dark);
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.35);
+  }
+
+  .profile-photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .profile-photo-caption {
+    position: relative;
+    z-index: 1;
+    margin-top: 0;
+  }
+
+  .profile-photo-drive .media-link:hover .profile-photo-frame {
+    transform: translateY(-1px);
+  }
+
+  /* ===== NAV INDEX BAR ===== */
+  .nav-index {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 1.2rem 5rem;
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .nav-index-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-right: 0.5rem;
+  }
+
+  .nav-index a {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(249, 245, 239, 0.6);
+    text-decoration: none;
+    padding: 0.2rem 0.5rem;
+    border-radius: 2px;
+    transition: 0.2s;
+    counter-increment: nav-counter;
+  }
+
+  .nav-index a::before {
+    content: attr(data-num) '. ';
+    color: var(--gold);
+    font-weight: 300;
+  }
+
+  .nav-index a:hover { color: var(--cream); background: rgba(255,255,255,0.05); }
+
+  /* ===== SECTION BASE ===== */
+  section {
+    padding: 5rem 5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-full {
+    max-width: 100%;
+    padding: 5rem 0;
+  }
+
+  .section-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 5rem;
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .section-label::after {
+    content: '';
+    display: block;
+    flex: 1;
+    max-width: 40px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--ink);
+    margin-bottom: 1rem;
+  }
+
+  .section-lead {
+    font-size: 1.05rem;
+    color: var(--ink-soft);
+    max-width: 650px;
+    line-height: 1.85;
+    font-weight: 300;
+    margin-bottom: 3rem;
+  }
+
+  /* ===== PROFIL ===== */
+  #profil { background: var(--warm-white); padding: 5rem 0; max-width: 100%; }
+
+  .profil-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 5rem;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .profil-sidebar {
+    position: sticky;
+    top: 80px;
+  }
+
+  .profil-detail-card {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .profil-detail-card h4 {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .profil-item {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 0.35rem 0.1rem;
+    margin-bottom: 0.6rem;
+    font-size: 0.85rem;
+    align-items: baseline;
+  }
+
+  .profil-item dt {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--ink-muted);
+    letter-spacing: 0.05em;
+    padding-top: 0.1rem;
+    white-space: nowrap;
+    width: 80px;
+  }
+
+  .profil-item dd {
+    color: var(--ink-soft);
+    font-weight: 400;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.82rem;
+    color: var(--ink-soft);
+    margin-bottom: 0.5rem;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.02em;
+  }
+
+  .contact-item svg { color: var(--teal); flex-shrink: 0; }
+
+  .profil-body p {
+    margin-bottom: 1.25rem;
+    color: var(--ink-soft);
+    line-height: 1.9;
+    font-size: 0.97rem;
+  }
+
+  .quote-block {
+    border-left: 3px solid var(--gold);
+    padding: 1rem 1.5rem;
+    background: var(--gold-pale);
+    border-radius: 0 4px 4px 0;
+    margin: 2rem 0;
+  }
+
+  .quote-block blockquote {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--ink);
+    line-height: 1.7;
+    margin-bottom: 0.5rem;
+  }
+
+  .quote-block cite {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--ink-muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-style: normal;
+  }
+
+
+  .narasi-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 1.5rem 0 2rem;
+  }
+
+  .narasi-photo {
+    margin: 0;
+  }
+
+  .narasi-photo-frame {
+    aspect-ratio: 4 / 3;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background:
+      linear-gradient(135deg, rgba(45, 107, 107, 0.12), rgba(176, 141, 87, 0.10)),
+      var(--warm-white);
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+  }
+
+  .narasi-photo-placeholder {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    color: var(--ink-muted);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .narasi-photo-placeholder svg {
+    display: block;
+    margin: 0 auto 0.75rem;
+    width: 34px;
+    height: 34px;
+    color: var(--teal);
+    opacity: 0.9;
+  }
+
+  .narasi-photo figcaption,
+  .media-caption-link {
+    margin-top: 0.65rem;
+    text-align: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.66rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .media-caption-link {
+    display: block;
+    text-decoration: none;
+    transition: color 0.2s ease, transform 0.2s ease;
+  }
+
+  .media-caption-link:hover {
+    color: var(--teal);
+    transform: translateY(-1px);
+  }
+
+  /* ===== ARTEFAK TABS & TWO-TIER FILTER ===== */
+  #artefak { background: var(--cream); }
+
+  .cycle-tabs {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .cycle-tab {
+    padding: 0.6rem 1.5rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    background: transparent;
+    border: 1px solid transparent;
+    border-bottom: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border-radius: 4px 4px 0 0;
+  }
+
+  .cycle-tab:hover { color: var(--teal); }
+  .cycle-tab.active {
+    color: white;
+    background: var(--teal);
+    border-color: var(--teal);
+  }
+
+  .artefak-tabs {
+    display: flex;
+    gap: 0;
+    border-bottom: 2px solid var(--border);
+    margin-bottom: 3rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .artefak-tabs::-webkit-scrollbar { display: none; }
+
+  .artefak-tab {
+    padding: 0.75rem 1.25rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -2px;
+    white-space: nowrap;
+    transition: 0.2s;
+  }
+  
+  .artefak-tab:hover { color: var(--dark-tosca); }
+  .artefak-tab.active {
+    color: white;
+    background: var(--dark-tosca);
+    border-color: var(--dark-tosca);
+  }
+
+  .artefak-panel { display: none; }
+  .artefak-panel.active { display: block; }
+
+  .artefak-card {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 2rem;
+    box-shadow: var(--shadow-card);
+  }
+
+  .artefak-card-header {
+    background: linear-gradient(135deg, var(--teal) 0%, #1e5050 100%);
+    padding: 1.5rem 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .artefak-card-header .artefak-icon {
+    width: 42px; height: 42px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .artefak-card-header h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: white;
+  }
+
+  .artefak-card-header p {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    color: rgba(255,255,255,0.65);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-top: 0.15rem;
+  }
+
+  .artefak-card-body {
+    padding: 2rem;
+  }
+
+  .analysis-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .analysis-item {
+    background: var(--cream);
+    border-radius: 4px;
+    padding: 1.1rem 1.25rem;
+    border-left: 3px solid var(--teal);
+  }
+
+  .analysis-item.b { border-left-color: var(--gold); }
+
+  .analysis-item h4 {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 0.5rem;
+  }
+
+  .analysis-item p {
+    font-size: 0.88rem;
+    color: var(--ink-soft);
+    line-height: 1.75;
+  }
+
+  .analysis-full {
+    grid-column: 1 / -1;
+    background: var(--cream);
+    border-radius: 4px;
+    padding: 1.1rem 1.25rem;
+    border-left: 3px solid var(--gold);
+  }
+
+  .analysis-full h4 {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 0.5rem;
+  }
+
+  .analysis-full p {
+    font-size: 0.88rem;
+    color: var(--ink-soft);
+    line-height: 1.75;
+  }
+
+  .placeholder-box {
+    border: 2px dashed var(--border);
+    border-radius: 4px;
+    padding: 2rem;
+    text-align: center;
+    background: var(--cream-dark);
+    margin-top: 1rem;
+  }
+
+  .placeholder-box p {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--ink-muted);
+    letter-spacing: 0.06em;
+  }
+
+  /* ===== LAMPIRAN ===== */
+  #lampiran { background: var(--warm-white); }
+
+  .lampiran-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-top: 2rem;
+  }
+
+  .lampiran-card {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  .lampiran-card-header {
+    background: var(--ink);
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .lampiran-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .lampiran-card-header h3 {
+    font-family: 'Source Serif 4', serif;
+    font-size: 0.95rem;
+    color: white;
+    font-weight: 400;
+    line-height: 1.4;
+  }
+
+  .lampiran-card-body {
+    padding: 1.5rem;
+  }
+
+  .lampiran-card-body p {
+    font-size: 0.88rem;
+    color: var(--ink-soft);
+    line-height: 1.8;
+    margin-bottom: 1rem;
+  }
+
+  .siklus-row {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin: 1rem 0;
+  }
+
+  .siklus-badge {
+    background: var(--teal-pale);
+    color: var(--teal);
+    border: 1px solid rgba(45,107,107,0.2);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.6`rem;
+    border-radius: 2px;
+  }
+
+
+  /* ===== DOKUMENTASI PEMBELAJARAN ===== */
+  .documentation-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-top: 1.25rem;
+  }
+
+  .documentation-photo {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--cream);
+    box-shadow: var(--shadow-card);
+  }
+
+  .documentation-photo img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    display: block;
+    background: var(--cream-dark);
+  }
+
+  .documentation-photo figcaption {
+    padding: 0.8rem 0.9rem 0.95rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    line-height: 1.6;
+  }
+
+  .documentation-note {
+    margin-top: 1rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+  }
+
+  .lampiran-cycle-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    margin-top: 1.5rem;
+  }
+
+  .lampiran-cycle-card {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+  }
+
+  .lampiran-cycle-header {
+    background: linear-gradient(135deg, var(--ink) 0%, #2a231d 100%);
+    color: white;
+    padding: 1rem 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .lampiran-cycle-header h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  .lampiran-cycle-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    white-space: nowrap;
+  }
+
+  .lampiran-cycle-body {
+    padding: 1rem 1.1rem 1.15rem;
+  }
+
+  .lampiran-cycle-body p {
+    margin-bottom: 0.85rem;
+  }
+
+  .lampiran-cycle-body .placeholder-box {
+    margin-top: 0.9rem;
+  }
+
+
+  .media-source-hint {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-top: 0.8rem;
+  }
+
+  .media-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.28rem 0.55rem;
+    border: 1px solid rgba(176, 141, 87, 0.25);
+    border-radius: 999px;
+    background: rgba(245, 236, 215, 0.55);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    line-height: 1.4;
+  }
+
+  .media-link {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .media-link:focus-visible {
+    outline: 2px solid var(--teal-light);
+    outline-offset: 3px;
+    border-radius: 10px;
+  }
+
+  .narasi-gallery .narasi-photo-frame {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .narasi-gallery .media-link:hover .narasi-photo-frame {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(26,22,18,0.1);
+  }
+
+  .documentation-photo img {
+    transition: transform 0.2s ease;
+  }
+
+  .documentation-photo .media-link:hover img {
+    transform: scale(1.01);
+  }
+
+  .pdf-block {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+    background: var(--warm-white);
+  }
+
+  .pdf-block iframe {
+    display: block;
+    width: 100%;
+    height: 420px;
+    border: 0;
+    background: white;
+  }
+
+  .pdf-block-fallback {
+    min-height: 420px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    text-align: center;
+    background:
+      radial-gradient(circle at top, rgba(45,107,107,0.08), transparent 45%),
+      linear-gradient(135deg, rgba(245,236,215,0.75), rgba(253,250,246,0.95));
+    color: var(--ink-soft);
+  }
+
+  .pdf-block-fallback svg {
+    width: 54px;
+    height: 54px;
+    color: var(--teal);
+    margin-bottom: 0.85rem;
+  }
+
+  .pdf-block-fallback h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    margin-bottom: 0.35rem;
+    color: var(--ink);
+  }
+
+  .pdf-block-fallback p {
+    max-width: 340px;
+    font-size: 0.88rem;
+    line-height: 1.7;
+    margin-bottom: 0.85rem;
+  }
+
+  .pdf-actions {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-top: 0.85rem;
+  }
+
+  .pdf-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.65rem 0.9rem;
+    border-radius: 4px;
+    background: var(--teal);
+    color: white;
+    text-decoration: none;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.64rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: background 0.2s, transform 0.2s;
+  }
+
+  .pdf-button:hover {
+    background: var(--teal-light);
+    transform: translateY(-1px);
+  }
+
+  .pdf-button.secondary {
+    background: transparent;
+    color: var(--teal);
+    border: 1px solid rgba(45,107,107,0.25);
+  }
+
+  .pdf-button.secondary:hover {
+    background: rgba(45,107,107,0.06);
+  }
+
+
+  /* ===== GALERI PPL TERBIMBING ===== */
+  #galeri-pplt {
+    background: var(--cream);
+  }
+
+  .pplt-gallery-shell {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+    padding: 1.25rem;
+  }
+
+  .pplt-main-view {
+    border-radius: 8px;
+    overflow: hidden;
+    background: linear-gradient(135deg, rgba(45, 107, 107, 0.08), rgba(176, 141, 87, 0.08));
+    border: 1px solid var(--border);
+    aspect-ratio: 16 / 9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .pplt-main-view a {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .pplt-main-view img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.2s ease;
+  }
+
+  .pplt-main-view:hover img {
+    transform: scale(1.01);
+  }
+
+  .pplt-main-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin: 0.9rem 0 1.1rem;
+    flex-wrap: wrap;
+  }
+
+  .pplt-main-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    color: var(--ink);
+    margin: 0;
+  }
+
+  .pplt-main-caption {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+
+  .pplt-thumb-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .pplt-thumb {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--cream);
+    cursor: pointer;
+    padding: 0;
+    text-align: left;
+    box-shadow: var(--shadow-card);
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  }
+
+  .pplt-thumb:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(26, 22, 18, 0.1);
+  }
+
+  .pplt-thumb.active {
+    border-color: var(--teal);
+    box-shadow: 0 0 0 2px rgba(45,107,107,0.12), var(--shadow-card);
+  }
+
+  .pplt-thumb img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    display: block;
+    background: var(--cream-dark);
+  }
+
+  .pplt-thumb span {
+    display: block;
+    padding: 0.55rem 0.55rem 0.65rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    line-height: 1.4;
+  }
+
+  .pplt-gallery-note {
+    margin-top: 0.9rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+  }
+
+  .pplt-gallery-note strong {
+    color: var(--teal);
+    font-weight: 400;
+  }
+
+  /* ===== MODEL GURU ===== */
+  #model-guru { background: var(--cream); }
+
+  .model-guru-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  .misi-box {
+    background: linear-gradient(135deg, var(--teal) 0%, #1e4f4f 100%);
+    border-radius: 6px;
+    padding: 2.5rem;
+    color: white;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .misi-box::before {
+    content: '"';
+    position: absolute;
+    top: -0.5rem;
+    right: 1.5rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 8rem;
+    color: rgba(255,255,255,0.08);
+    line-height: 1;
+  }
+
+  .misi-box h3 {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 1rem;
+  }
+
+  .misi-box p {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.15rem;
+    line-height: 1.75;
+    color: rgba(255,255,255,0.92);
+  }
+
+  .kompetensi-list {
+    list-style: none;
+    margin-top: 1.5rem;
+  }
+
+  .kompetensi-list li {
+    display: flex;
+    gap: 1rem;
+    align-items: start;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+    line-height: 1.7;
+  }
+
+  .kompetensi-list li:last-child { border-bottom: none; }
+
+  .k-icon {
+    width: 28px; height: 28px;
+    background: var(--teal-pale);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--teal);
+    font-weight: 600;
+  }
+
+  .langkah-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0;
+    margin-top: 2rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  .langkah-item {
+    padding: 1.25rem 1rem;
+    background: var(--warm-white);
+    border-right: 1px solid var(--border);
+    text-align: center;
+    position: relative;
+  }
+
+  .langkah-item:last-child { border-right: none; }
+
+  .langkah-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--gold-pale);
+    position: absolute;
+    top: 0.5rem;
+    right: 0.75rem;
+    line-height: 1;
+  }
+
+  .langkah-item h4 {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 0.4rem;
+    margin-top: 0.5rem;
+    position: relative;
+  }
+
+  .langkah-item p {
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+    line-height: 1.6;
+    position: relative;
+  }
+
+  /* ===== REFLEKSI ===== */
+  #refleksi { background: var(--ink); color: var(--cream); }
+
+  #refleksi .section-title { color: var(--cream); }
+  #refleksi .section-label { color: var(--gold); }
+  #refleksi .section-label::after { background: var(--gold); }
+  #refleksi .section-lead { color: rgba(249,245,239,0.7); }
+
+  .refleksi-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+
+  .refleksi-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(176,141,87,0.2);
+    border-radius: 6px;
+    padding: 1.75rem;
+    transition: background 0.2s;
+  }
+
+  .refleksi-card:hover { background: rgba(255,255,255,0.07); }
+
+  .refleksi-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    color: var(--gold-light);
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid rgba(176,141,87,0.2);
+  }
+
+  .refleksi-card p {
+    font-size: 0.88rem;
+    color: rgba(249,245,239,0.75);
+    line-height: 1.8;
+  }
+
+  .refleksi-card ul {
+    list-style: none;
+    margin-top: 0.5rem;
+  }
+
+  .refleksi-card ul li {
+    font-size: 0.85rem;
+    color: rgba(249,245,239,0.75);
+    padding: 0.4rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    padding-left: 1rem;
+    position: relative;
+    line-height: 1.6;
+  }
+
+  .refleksi-card ul li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+  }
+
+  /* ===== FILOSOFI ===== */
+  #filosofi { background: var(--warm-white); }
+
+  .filosofi-hero {
+    background: linear-gradient(135deg, var(--gold) 0%, #8b6635 100%);
+    border-radius: 6px;
+    padding: 3rem;
+    margin-bottom: 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .filosofi-hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      90deg,
+      rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 1px,
+      transparent 1px, transparent 40px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 1px,
+      transparent 1px, transparent 40px
+    );
+  }
+
+  .filosofi-hero h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.4rem, 2.5vw, 2rem);
+    font-style: italic;
+    color: white;
+    line-height: 1.5;
+    max-width: 700px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .filosofi-hero p {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: rgba(255,255,255,0.6);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-top: 1rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .filosofi-pillars {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .pillar {
+    padding: 1.75rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--cream);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .pillar::before {
+    content: attr(data-num);
+    position: absolute;
+    bottom: -0.5rem;
+    right: 0.75rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    font-weight: 700;
+    color: rgba(176,141,87,0.08);
+    line-height: 1;
+  }
+
+  .pillar h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--teal);
+    margin-bottom: 0.75rem;
+  }
+
+  .pillar p {
+    font-size: 0.88rem;
+    color: var(--ink-soft);
+    line-height: 1.8;
+    position: relative;
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--ink);
+    color: rgba(249, 245, 239, 0.5);
+    padding: 2rem 5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.06em;
+  }
+
+  footer a { color: var(--gold); text-decoration: none; }
+
+  /* ===== ANIMATIONS ===== */
+  @keyframes fadeInLeft {
+    from { opacity: 0; transform: translateX(-30px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  @keyframes fadeInRight {
+    from { opacity: 0; transform: translateX(30px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-in { animation: fadeInUp 0.6s ease both; }
+
+  /* ===== DIVIDER ===== */
+  .ornament-divider {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 2rem 0;
+  }
+
+  .ornament-divider hr {
+    flex: 1;
+    border: none;
+    border-top: 1px solid var(--border);
+  }
+
+  .ornament-divider span {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    color: var(--gold);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 900px) {
+    #beranda { grid-template-columns: 1fr; min-height: auto; padding-top: 80px; }
+    .hero-decoration, .hero-deco-pattern { display: none; }
+    .hero-content { padding: 3rem 2rem 2rem; }
+    .hero-visual { padding: 2rem; justify-content: flex-start; }
+    section { padding: 3rem 1.5rem; }
+    .section-inner, .profil-grid { padding: 0 1.5rem; }
+    .profil-grid { grid-template-columns: 1fr; }
+    .profil-sidebar { position: static; }
+    .analysis-grid { grid-template-columns: 1fr; }
+    .model-guru-layout { grid-template-columns: 1fr; }
+    .refleksi-grid { grid-template-columns: 1fr; }
+    .filosofi-pillars { grid-template-columns: 1fr; }
+    .lampiran-grid { grid-template-columns: 1fr; }
+    .langkah-grid { grid-template-columns: 1fr 1fr; }
+    nav .nav-links { display: none; }
+    nav .nav-links.open { 
+      display: flex; flex-direction: column;
+      position: absolute; top: 60px; left: 0; right: 0;
+      background: var(--cream);
+      box-shadow: var(--shadow-soft);
+      padding: 1rem 0;
+    }
+    .nav-links a { line-height: 1; padding: 0.75rem 2rem; }
+    .hamburger { display: flex; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; padding: 2rem; }
+    .nav-index { padding: 1rem 1.5rem; }
+    .section-full { padding: 3rem 0; }
+    .cycle-tabs { flex-wrap: wrap; }
+    .narasi-gallery { grid-template-columns: 1fr; }
+    .pplt-thumb-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .pplt-main-meta { align-items: flex-start; }
+  }
+
+  @media (max-width: 600px) {
+    .pplt-thumb-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pplt-main-meta { flex-direction: column; align-items: flex-start; gap: 0.35rem; }
+  }
+
+  @media (max-width: 420px) {
+    .pplt-thumb-grid { grid-template-columns: 1fr; }
+  }
+
+</style>
+</head>
+<body>
+
+<nav id="navbar">
+  <a href="#beranda" class="nav-brand">E-Portofolio PPG</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#beranda" data-section="beranda">Beranda</a></li>
+    <li><a href="#profil" data-section="profil">Profil</a></li>
+    <li><a href="#artefak" data-section="artefak">Artefak</a></li>
+    <li><a href="#model-guru" data-section="model-guru">Model Guru</a></li>
+    <li><a href="#refleksi" data-section="refleksi">Refleksi</a></li>
+    <li><a href="#filosofi" data-section="filosofi">Filosofi</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<section id="beranda" style="padding:0; max-width:100%;">
+  <div class="hero-bg"></div>
+  <div class="hero-decoration"></div>
+  <div class="hero-deco-pattern"></div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">E-Portofolio PPG Calon Guru (Edisi 2)</div>
+    <h1 class="hero-title">
+      Guru Bermakna:<br>
+      Dari <em>Teori</em> ke <em>Praktik</em>
+    </h1>
+    <p class="hero-subtitle">
+      Selamat datang di ruang dokumentasi perjalanan profesional saya sebagai calon guru. E-portofolio ini memuat proses belajar, praktik mengajar, dan refleksi mendalam selama pelaksanaan PPL terbimbing dalam program Pendidikan Profesi Guru (PPG) Calon Guru.
+    </p>
+    <div class="hero-tags">
+      <span class="tag">PPG Calon Guru</span>
+      <span class="tag">PENDIDIKAN PROFESI GURU</span>
+      <span class="tag">UNIVERSITAS HALU OLEO</span>
+      <span class="tag">PPL Terbimbing</span>
+      <span class="tag">MATEMATIKA</span>
+      <span class="tag">SMAN 4 KENDARI</span>
+    </div>
+    <a href="#profil" class="hero-cta">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      Lihat Portofolio
+    </a>
+  </div>
+
+  <div class="hero-visual">
+    <div class="profile-frame">
+      <div class="stat-badge">PPG Calon Guru</div>
+      <div class="profile-photo-drive">
+        <a class="media-link profile-photo-link" href="https://drive.google.com/file/d/1iMHakqL9XhFmMKo8rJ51rYnGBfp94Z5K/view?usp=drivesdk" target="_blank" rel="noopener" aria-label="Buka foto profil di Google Drive">
+          <div class="profile-photo-frame">
+            <img src="https://drive.google.com/thumbnail?id=1iMHakqL9XhFmMKo8rJ51rYnGBfp94Z5K&sz=w1200" alt="Foto Profil Muhammad Farhan Said">
+          </div>
+        </a>
+        <a class="media-caption-link profile-photo-caption" href="https://drive.google.com/file/d/1iMHakqL9XhFmMKo8rJ51rYnGBfp94Z5K/view?usp=drivesdk" target="_blank" rel="noopener">Foto Profil</a>
+      </div>
+      <div class="profile-card-info">
+        <div class="name">Muhammad Farhan Said, S.Mat.</div>
+        <div class="role">Mahasiswa · PENDIDIKAN PROFESI GURU</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<div id="profil" class="section-full">
+  <div class="profil-grid">
+    <div class="profil-sidebar">
+      <div class="section-label">Siapa Saya</div>
+      <h2 class="section-title" style="font-size:1.8rem; margin-bottom:1.5rem;">Profil Mahasiswa</h2>
+
+      <div class="profil-detail-card">
+        <dl>
+          <div class="profil-item">
+            <dt>Nama</dt>
+            <dd>Muhammad Farhan Said, S.Mat.</dd>
+          </div>
+          <div class="profil-item">
+            <dt>Asal</dt>
+            <dd>Kendari, Sulawesi Tenggara</dd>
+          </div>
+          <div class="profil-item">
+            <dt>Prodi</dt>
+            <dd>Pendidikan Profesi Guru</dd>
+          </div>
+          <div class="profil-item">
+            <dt>Universitas</dt>
+            <dd>Universitas Halu Oleo</dd>
+          </div>
+          <div class="profil-item">
+            <dt>Mapel</dt>
+            <dd>Matematika</dd>
+          </div>
+          <div class="profil-item">
+            <dt>Guru Pamong</dt>
+            <dd>Dra. Mikarna Haryani, M.Pd.</dd>
+          </div>
+          <div class="profil-item">
+            <dt>DPL</dt>
+            <dd>Dr. Hafiludin Samparadja, S.Pd., M.Pd.</dd>
+          </div>
+          <div class="profil-item">
+            <dt>Lokasi PPL</dt>
+            <dd>SMA Negeri 4 Kendari</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="profil-detail-card">
+        <h4>Kontak</h4>
+        <div class="contact-item">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          muhfarhan292@gmail.com
+        </div>
+        <div class="contact-item">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.81 19.79 19.79 0 01.22 2.18 2 2 0 012.18 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.06 6.06l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          0853 4280 1342
+        </div>
+        <div class="contact-item">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Kendari, Sulawesi Tenggara
+        </div>
+      </div>
+    </div>
+
+    <div class="profil-body fade-in">
+      <div class="section-label" style="margin-bottom:0.5rem;">Narasi Diri</div>
+      
+<h2 class="section-title" style="margin-bottom:1rem;">Mengenal Diri dan Tujuan</h2>
+
+      <div class="narasi-gallery">
+        <figure class="narasi-photo">
+          <a class="media-link" href="https://www.google.com/maps/search/?api=1&query=Kendari,+Sulawesi+Tenggara" target="_blank" rel="noopener" aria-label="Buka Google Maps: Daerah Asal">
+            <div class="narasi-photo-frame">
+              <img src="https://drive.google.com/thumbnail?id=1awCBl7VM_ui7c8VULJX7Tl8nNrhJYsmd&sz=w1200" alt="Daerah Asal" style="width:115%; height:115%; object-fit:fill; display:block; border-radius:4px;">
+            </div>
+          </a>
+          <a class="media-caption-link" href="https://youtu.be/8pI6ZIFiNhY?si=x5UPQCPNlrxApdCx" target="_blank" rel="noopener">Kota Kendari</a>
+        </figure>
+
+        <figure class="narasi-photo">
+          <a class="media-link" href="https://maps.app.goo.gl/cEwjoeNeScsWFn389" target="_blank" rel="noopener" aria-label="Buka Google Maps: Lokasi LPTK">
+            <div class="narasi-photo-frame">
+              <img src="https://drive.google.com/thumbnail?id=1kSpJPg6Z7hfLZsHCYjmHRu8li1OXTHLb&sz=w1200" alt="Lokasi LPTK" style="width:115%; height:115%; object-fit:fill; display:block; border-radius:4px;">
+            </div>
+          </a>
+          <a class="media-caption-link" href="https://youtu.be/xpkRvWk-iI0?si=116ETK5NLe8QvAi_" target="_blank" rel="noopener">Universitas Halu Oleo</a>
+        </figure>
+
+        <figure class="narasi-photo">
+          <a class="media-link" href="https://maps.app.goo.gl/azWKB5WhBJdFPfSY9" target="_blank" rel="noopener" aria-label="Buka Google Maps: Lokasi PPLT">
+            <div class="narasi-photo-frame">
+              <img src="https://drive.google.com/thumbnail?id=1tOdDO_odrV1_KPCb2e_quZXk3UatE9Uk&sz=w1200" alt="Lokasi PPLT" style="width:115%; height:115%; object-fit:fill; display:block; border-radius:4px;">
+            </div>
+          </a>
+          <a class="media-caption-link" href="https://www.youtube.com/@SMANegeri4Kendari1975" target="_blank" rel="noopener">SMAN 4 Kendari</a>
+        </figure>
+      </div>
+
+
+      <p>
+        Saya, Muhammad Farhan Said, berasal dari Kota Kendari, ibu kota Provinsi Sulawesi Tenggara, yang punya karakter khas sebagai kota pesisir di Teluk Kendari dan sejak lama dikenal sebagai jalur singgah perdagangan laut. Bagi saya, Kendari punya daya tarik yang hangat dan membanggakan. Lautnya dekat dengan kehidupan warga, suasana kotanya tumbuh dari budaya pesisir, dan identitas lokalnya terasa kuat lewat warisan seperti kain tenun khas Kendari yang bermotif indah serta kerajinan perak yang halus dan bernilai seni tinggi. Selain itu, Kendari juga menyimpan pesona wisata yang membuatnya istimewa, seperti Pantai Nambo yang terkenal dengan pasir putihnya, serta masjid bersejarah seperti Masjid Raya Al-Kautsar yang menjadi salah satu penanda penting perjalanan kota ini. Dari kota inilah saya tumbuh dengan rasa syukur, kedekatan pada budaya, dan semangat untuk terus belajar serta membawa nama baik daerah asal saya ke mana pun saya melangkah.      </p>
+
+      <p>
+        Inspirasi saya untuk menjadi guru berawal dari pengalaman saat menjadi asisten dosen pada masa perkuliahan. Dari pengalaman tersebut, saya merasakan kebahagiaan tersendiri ketika mahasiswa dapat memahami materi yang saya jelaskan dan menunjukkan antusiasme dalam belajar. Saya juga menyadari bahwa banyak peserta didik sebenarnya memiliki potensi yang besar, tetapi sering kali mengalami kesulitan karena konsep yang dipelajari disampaikan dengan cara yang kurang mudah dipahami. Hal itulah yang mendorong saya untuk menjadi seorang guru matematika yang mampu menjembatani konsep-konsep yang abstrak menjadi lebih sederhana, dekat, dan bermakna bagi peserta didik. Ke depan, saya ingin menjadi guru profesional yang tidak hanya menguasai materi pembelajaran, tetapi juga mampu menuntun setiap peserta didik sesuai potensi dan karakteristiknya, membangun karakter yang baik, serta menjadi sosok yang terus belajar, reflektif, dan memberi teladan positif baik di dalam maupun di luar kelas.      </p>
+
+      <p>
+        Melalui Program Pendidikan Profesi Guru (PPG) Calon Guru, saya berupaya mewujudkan cita-cita tersebut secara sistematis dan terstruktur. Bagi saya, PPG bukan sekadar ruang untuk memenuhi syarat administratif menjadi guru bersertifikat, tetapi juga menjadi proses penting dalam membentuk karakter, mempertajam kompetensi pedagogik, serta memperkuat identitas saya sebagai calon pendidik profesional. Setiap siklus pembelajaran yang saya jalani, setiap perangkat yang saya rancang, dan setiap pengalaman mengajar di kelas menjadi bagian dari perjalanan saya untuk terus belajar dan memperbaiki diri. Dari proses inilah saya semakin yakin bahwa menjadi guru bukan hanya tentang menyampaikan materi, melainkan tentang hadir dengan kesungguhan untuk menuntun peserta didik agar memahami pelajaran dengan lebih baik dan menemukan makna dalam setiap proses belajar.      </p>
+
+      <p>
+        Dalam jangka panjang, saya ingin tumbuh menjadi pendidik yang tidak hanya menguasai materi, tetapi juga mampu merancang pengalaman belajar yang bermakna, mendorong peserta didik untuk berpikir kritis, kreatif, dan bertanggung jawab. Saya percaya bahwa setiap peserta didik membawa potensi yang unik, sebagaimana saya sendiri pernah merasakan bahwa pengalaman mengajar dapat menumbuhkan keyakinan dan semangat untuk terus berkembang sebagai calon guru. Karena itu, saya ingin menjadi guru yang hadir secara penuh, baik secara intelektual maupun emosional, bagi setiap murid yang saya dampingi. Nilai yang paling saya pegang teguh dalam menjalankan profesi ini adalah kejujuran intelektual, empati, dan pertumbuhan yang berkelanjutan, sebab saya meyakini bahwa guru yang baik adalah guru yang tidak pernah berhenti belajar. E-portofolio ini pun menjadi salah satu wujud nyata komitmen saya untuk terus bertumbuh, merefleksikan pengalaman, dan merencanakan langkah perbaikan yang lebih baik ke depannya.      </p>
+
+
+      <div class="quote-block">
+        <blockquote>
+          "Menjadi guru bagi saya adalah proses belajar tanpa henti untuk menuntun peserta didik memahami potensinya, mengembangkan karakternya, dan mempersiapkan dirinya menghadapi masa depan dengan percaya diri dan tanggung jawab."
+        </blockquote>
+        <cite>— Refleksi Pribadi, Muhammad Farhan Said</cite>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<section id="artefak">
+  <div class="section-label">Dokumentasi Praktik</div>
+  <h2 class="section-title">Artefak & Analisis<br>Perangkat Pembelajaran</h2>
+  <p class="section-lead">
+    Bagian ini mendokumentasikan artefak-artefak yang dihasilkan selama PPL Terbimbing, disertai analisis mendalam yang bersifat reflektif dan kritis. Setiap artefak dikaji dari sisi konteks, teori, kelebihan, kekurangan, hingga kemungkinan perbaikan.  </p>
+
+  <div class="cycle-tabs">
+    <button class="cycle-tab active" onclick="selectCycle('s1', this)">Siklus 1</button>
+    <button class="cycle-tab" onclick="selectCycle('s2', this)">Siklus 2</button>
+    <button class="cycle-tab" onclick="selectCycle('s3', this)">Siklus 3</button>
+  </div>
+
+  <div class="artefak-tabs">
+    <button class="artefak-tab active" onclick="selectType('rpp', this)">Modul Ajar</button>
+    <button class="artefak-tab" onclick="selectType('lkpd', this)">Rancangan LKPD</button>
+    <button class="artefak-tab" onclick="selectType('media', this)">Media Pembelajaran</button>
+    <button class="artefak-tab" onclick="selectType('penilaian-ppl', this)">Penilaian PPL terbimbing</button>
+    <button class="artefak-tab" onclick="selectType('karya', this)">Hasil Karya Siswa</button>
+    <button class="artefak-tab" onclick="selectType('dokumentasi', this)">Dokumentasi Pembelajaran</button>
+  </div>
+
+  <div class="artefak-panel active" id="panel-s1-rpp">
+    <div class="artefak-card">
+      <div class="artefak-card-header">
+        <div class="artefak-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        </div>
+        <div>
+          <h3>Modul Ajar - Siklus 1</h3>
+          <p>Siklus 1 · Matematika</p>
+        </div>
+      </div>
+      <div class="artefak-card-body">
+        <div class="analysis-grid">
+          <div class="analysis-item">
+            <h4>Konteks Artefak</h4>
+            <p>Artefak ini merupakan sebuah Modul Ajar Matematika Fase F (Kelas XI) dengan fokus materi Statistika Regresi, khususnya pada submateri Garis Regresi atau Garis Best-Fit serta Metode Kuadrat Terkecil. Dokumen ini diimplementasikan pada jenjang SMA Negeri 4 Kendari dalam tahun ajaran 2025/2026. Sebagai sebuah perangkat pembelajaran, modul ini dirancang secara sistematis dengan mengintegrasikan identitas lapor, kompetensi prasyarat, pemetaan karakteristik peserta didik, kerangka pedagogik, materi ajar berbasis visual, Lembar Kerja Peserta Didik (LKPD), hingga instrumen asesmen yang berlapis.</p>
+          </div>
+          <div class="analysis-item b">
+            <h4>Tujuan Pembuatan</h4>
+            <p>Tujuan utama dari pembuatan modul ajar ini adalah sebagai panduan operasional yang terstruktur bagi saya dalam melaksanakan Praktik Pembelajaran Terbimbing Siklus 1 dengan alokasi waktu 2 JP (90 menit). Secara substansial, modul ini bertujuan untuk memfasilitasi peserta didik agar mampu menjelaskan konsep regresi linear melalui kegiatan diskusi kelompok, mengolah data bivariat menggunakan tabel bantu, serta menentukan dan menginterpretasikan persamaan garis regresi linear sederhana untuk memprediksi fenomena atau situasi nyata dalam kehidupan sehari-hari.</p>
+          </div>
+          <div class="analysis-item b">
+            <h4>Kelebihan</h4>
+            <p>Kelebihan yang paling menonjol dari modul ajar ini adalah pemilihan situasi masalah yang sangat kontekstual dan relevan dengan kehidupan remaja, seperti menganalisis hubungan antara lama penggunaan internet di malam hari dengan durasi waktu tidur. Pendekatan ini terbukti berhasil memantik rasa ingin tahu dan nalar kritis siswa secara optimal. Selain itu, pemanfaatan teknologi digital berupa platform Kahoot sebagai media kuis diagnostik di awal pembelajaran memberikan dampak yang luar biasa dalam membangkitkan antusiasme, menciptakan atmosfer belajar yang menggembirakan, serta memaksa siswa terlibat aktif secara menyeluruh sejak menit pertama kelas dimulai.</p>
+          </div>
+          <div class="analysis-item">
+            <h4>Kekurangan</h4>
+            <p>Kekurangan utama dari modul ini terletak pada aspek manajemen waktu dan beban aktivitas yang kurang realistis karena terlalu optimis. Lembar Kerja Peserta Didik (LKPD) yang dirancang memuat terlalu banyak tugas dan pertanyaan, sehingga pengerjaan kelompok memakan durasi yang melebihi batas estimasi. Dampak negatif dari kepadatan aktivitas ini menyebabkan siswa gagal menyelesaikan tugas kelompok tepat waktu, dan berujung pada tidak terlaksananya fase presentasi hasil, latihan mandiri diferensiasi, serta evaluasi akhir melalui refleksi exit ticket.</p>
+          </div>
+          <div class="analysis-item">
+            <h4>Kendala Penyusunan dan Implementasi</h4>
+            <p>Kendala terbesar yang dihadapi dalam penyusunan dan implementasi perangkat ini adalah sulitnya memprediksi secara akurat kecepatan ritme kerja siswa saat dihadapkan pada pengerjaan LKPD konseptual. saya juga mengalami kendala dalam mengontrol durasi penggunaan media digital, di mana kuis Kahoot di awal sesi menyita waktu yang jauh lebih lama dari perkiraan. Kondisi ini semakin dipersulit oleh hambatan non-teknis eksternal, yaitu adanya tabrakan jadwal dengan waktu pembagian Makanan Bergizi Gratis (MBG) di sekolah yang secara langsung memotong durasi efektif pembelajaran di dalam kelas.</p>
+          </div>
+          <div class="analysis-item b">
+            <h4>Landasan Teori &amp; Pedagogi</h4>
+            <p>Secara pedagogis, modul ini mengadopsi model Discovery Learning yang dipadukan dengan pendekatan Deep Learning, serta mengandalkan strategi scaffolding bertahap untuk menuntun siswa dari pemahaman grafik menuju formulasi matematis yang abstrak. Landasan teoritis yang melatarbelakangi artefak ini didominasi oleh Teori Belajar Konstruktivisme dan Pembelajaran Sosial-Kolaboratif. Melalui pembentukan kelompok heterogen, siswa diposisikan sebagai agen aktif yang membangun pengetahuannya sendiri mengenai konsep residu dan metode kuadrat terkecil melalui proses eksplorasi data, diskusi, dan penalaran bersama secara bermakna, bukan sekadar menerima hafalan rumus dari guru.</p>
+          </div>
+          <div class="analysis-item b">
+            <h4>Faktor Keberhasilan</h4>
+            <p>Faktor penentu keberhasilan dari pelaksanaan modul ini adalah tingkat keterlibatan (student engagement) dan respons aktif siswa yang sangat tinggi terhadap media pembelajaran yang disajikan. Penggunaan PowerPoint dan Kahoot sukses membalikkan kondisi kelas yang mulanya kurang siap atau mengantuk menjadi penuh fokus dan kompetitif. Di samping itu, kesiapan guru untuk tampil percaya diri, komunikatif, serta aktif berkeliling memberikan bimbingan langsung kepada kelompok-kelompok yang mengalami kesulitan (scaffolding) menjadi jangkar penting dalam menjaga kondusifitas belajar di tengah dinamika kelas yang riuh.</p>
+          </div>
+          <div class="analysis-item">
+            <h4>Kaitan dengan Mata Kuliah Terintegrasi</h4>
+            <p>Artefak ini merepresentasikan implementasi nyata mata kuliah Pembelajaran Mendalam dan Asesmen Dasar melalui modul regresi linear yang mendorong siswa meneliti esensi garis regresi dengan visualisasi residu dan pertanyaan pemantik kritis, sehingga mereka mencapai pemahaman konseptual tingkat tinggi (HOTS) alih‑alih sekadar kalkulasi mekanis; sementara itu, prinsip asesmen dasar diterapkan secara komprehensif melalui asesmen diagnostik awal dengan Kahoot, asesmen formatif lewat rubrik LKPD kelompok, serta exit ticket reflektif di akhir sesi, menjadikan pendekatan ini selaras dengan asesmen modern yang berorientasi pada proses perkembangan belajar murid (assessment for/as learning) demi pendidikan yang bermutu.</p>
+          </div>
+        </div>
+        <div class="ornament-divider"><hr><span>Dokumen Artefak Siklus 1</span><hr></div>
+        <div class="pdf-block">
+          <iframe src="https://drive.google.com/file/d/1f4tsX86MEyuQGX2VEa7BFuLbPiEtm5wJ/preview" title="Modul Ajar Siklus 1" loading="lazy"></iframe>
+        </div>
+        <div class="pdf-actions">
+          <a class="pdf-button" href="https://drive.google.com/file/d/1f4tsX86MEyuQGX2VEa7BFuLbPiEtm5wJ/view?usp=drive_link" target="_blank" rel="noopener">Buka di Google Drive</a>
+          <a class="pdf-button secondary" href="https://drive.google.com/file/d/1f4tsX86MEyuQGX2VEa7BFuLbPiEtm5wJ/preview" target="_blank" rel="noopener">Drive Preview</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="artefak-panel" id="panel-s1-lkpd">
+    <div class="artefak-card">
+      <div class="artefak-card-header">
+        <div class="artefak-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        </div>
+        <div>
+          <h3>Rancangan LKPD - Siklus 1</h3>
+          <p>Siklus 1 · Matematika</p>
+        </div>
+      </div>
+      <div class="artefak-card-body">
+        <div class="analysis-grid">
+          <div class="analysis-item"><h4>Konteks Artefak</h4><p>Lembar kerja yang saya rancang ini merupakan Lembar Kerja Peserta Didik (LKPD) Matematika Fase F (Kelas XI) SMA Kurikulum Merdeka untuk materi Statistika Regresi, khususnya subtopik Garis Regresi Linear pada Tahun Ajaran 2025/2026. LKPD ini didesain secara terstruktur ke dalam tiga bagian utama, yaitu eksplorasi konsep garis regresi melalui diagram pencar, perhitungan aljabar persamaan garis menggunakan metode kuadrat terkecil dengan bantuan tabel penuntun, serta bagian interpretasi nilai koefisien sekaligus prediksi kontekstual. Instrumen ini saya siapkan sebagai media belajar kelompok (kolaboratif) guna memandu siswa membangun pemahaman mereka sendiri secara bertahap dari konkret ke abstrak.</p></div>
+          <div class="analysis-item b"><h4>Tujuan Pembuatan</h4><p>Saya membuat LKPD ini dengan tujuan utama memfasilitasi siswa agar dapat menemukan sendiri konsep garis regresi sebagai garis best-fit secara mandiri melalui representasi visual diagram pencar, serta membimbing mereka menghitung persamaan garis regresi linear menggunakan metode kuadrat terkecil (least-squares method). Melalui penyajian masalah kontekstual yang sangat dekat dengan kehidupan remaja, yaitu hubungan durasi penggunaan internet di malam hari dengan waktu tidur, saya ingin siswa dapat merasakan langsung kebermaknaan matematika dalam merepresentasikan, menginterpretasikan, dan memprediksi fenomena riil di sekitar mereka.</p></div>
+          <div class="analysis-item b"><h4>Kelebihan</h4><p>Kelebihan utama dari lembar kerja yang saya kembangkan ini terletak pada alur scaffolding (pemberian bantuan bertahap) yang sangat runtut, yang menjembatani penalaran intuitif siswa ke pembuktian matematis yang abstrak. Penyajian data bivariat yang sederhana (hanya terdiri dari 5 data) sangat efektif untuk menghindari beban kognitif kalkulasi numerik yang melelahkan bagi siswa di awal bab. Selain itu, bagian eksplorasi intuitif yang meminta siswa menarik dua garis acak terlebih dahulu sebelum masuk ke rumus formal terbukti sangat sukses menstimulasi kemampuan berpikir kritis dan pemahaman konseptual mereka mengenai apa itu garis kecocokan terbaik.</p></div>
+          <div class="analysis-item"><h4>Kekurangan</h4><p>Namun, saya menyadari terdapat kekurangan pada Bagian 2 yang memuat langkah-langkah substitusi rumus yang terlalu kaku dan bersifat drill (mengisi titik-titik kosong). Struktur yang sangat prosedural ini berisiko membuat siswa terjebak dalam komputasi mekanis semata tanpa benar-benar meresapi makna di balik lambang statistik yang digunakan. Di samping itu, penyajian dua variasi rumus sekaligus, yakni menggunakan kovarians dan jumlah kuadrat selisih, berpotensi memicu kebingungan kognitif (cognitive overload) bagi kelompok peserta didik yang kemampuan dasar aljabarnya masih memerlukan bimbingan intensif.</p></div>
+          <div class="analysis-item"><h4>Landasan Teori</h4><p>Secara pedagogis, LKPD ini didesain berlandaskan Teori Belajar Konstruktivisme, khususnya prinsip Zone of Proximal Development (ZPD) dari Vygotsky, di mana siswa didorong membangun pengetahuan barunya melalui interaksi sosial kelompok dengan bantuan panduan kerja yang terukur. Pendekatan instruksional yang saya terapkan mengadaptasi kerangka Concrete-Pictorial-Abstract (CPA), yang diawali dengan visualisasi diagram pencar (piktorial), lalu mengeksplorasi garis secara intuitif, hingga akhirnya dirumuskan ke dalam persamaan aljabar formal (abstrak). Model pembelajaran Problem-Based Learning (PBL) juga tercermin kuat melalui penempatan "Situasi Masalah" di awal lembar kerja sebagai motor penggerak seluruh rangkaian aktivitas penyelidikan siswa.</p></div>
+          <div class="analysis-item b"><h4>Kaitan dengan Mata Kuliah</h4><p>Desain lembar kerja ini menunjukkan keterkaitan erat dengan mata kuliah Pembelajaran Mendalam dan Asesmen Dasar serta Pemahaman tentang Peserta Didik dalam Pembelajaran. Prinsip Pembelajaran Mendalam mewujud nyata ketika pada Bagian 3 saya tidak berhenti pada pencarian rumus, melainkan menantang siswa melakukan interpretasi makna koefisien regresi secara kontekstual dan melakukan prediksi, yang melatih kemampuan berpikir tingkat tinggi (HOTS). Selain itu, fungsi LKPD ini bertindak sebagai instrumen asesmen formatif proses yang autentik, sementara pemilihan topik penggunaan internet mencerminkan pemahaman saya terhadap karakteristik, minat, dan dunia digital yang melingkupi keseharian peserta didik zaman sekarang.</p></div>
+        </div>
+        <div class="pdf-block">
+          <iframe src="https://drive.google.com/file/d/1l8r4PxR_w1xzDPJNG3jTimXvjQG7G2Q_/preview" title="Rancangan LKPD Siklus 1" loading="lazy"></iframe>
+        </div>
+        <div class="pdf-actions">
+          <a class="pdf-button" href="https://drive.google.com/file/d/1l8r4PxR_w1xzDPJNG3jTimXvjQG7G2Q_/view?usp=drive_link" target="_blank" rel="noopener">Buka di Google Drive</a>
+          <a class="pdf-button secondary" href="https://drive.google.com/file/d/1l8r4PxR_w1xzDPJNG3jTimXvjQG7G2Q_/preview" target="_blank" rel="noopener">Drive Preview</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="artefak-panel" id="panel-s1-media">
+    <div class="artefak-card">
+      <div class="artefak-card-header">
+        <div class="artefak-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        </div>
+        <div>
+          <h3>Media Pembelajaran - Siklus 1</h3>
+          <p>Siklus 1 · Matematika</p>
+        </div>
+      </div>
+      <div class="artefak-card-body">
+        <div class="analysis-grid">
+          <div class="analysis-item"><h4>Konteks Artefak</h4><p>Media pembelajaran yang saya rancang ini berupa slide presentasi (PPT) Matematika Fase F (Kelas XI) di SMA Negeri 4 Kendari untuk Tahun Pelajaran 2025/2026 yang membahas materi Statistika Regresi, khususnya subtopik Regresi Linear. Media visual ini didesain secara khusus untuk mengakomodasi satu kali pertemuan pembelajaran dengan alokasi waktu 2 JP (90 menit) menggunakan model Discovery Learning yang dipadukan dengan metode kerja kelompok. Di dalam media ini, saya menyusun struktur penyajian yang runtut dan interaktif, meliputi fase apersepsi (stimulation), pertanyaan pemantik, orientasi situasi masalah, penjelasan konseptual residu dan metode kuadrat terkecil (data processing), latihan mandiri (verification), hingga refleksi akhir (generalization) menggunakan exit ticket berbasis kode QR.</p></div>
+          <div class="analysis-item b"><h4>Tujuan Pembuatan</h4><p>Saya membuat media pembelajaran berbasis slide ini dengan tujuan utama menyediakan alat bantu visual yang dinamis dan terstruktur untuk memandu jalannya pembelajaran matematika yang berpusat pada murid. Secara substantif, media ini dirancang untuk mendukung ketercapaian dua tujuan pembelajaran utama, yaitu memfasiitasi peserta didik agar mampu menjelaskan konsep regresi linear beserta hubungan antarvariabel melalui diskusi kelompok, serta membimbing mereka menentukan persamaan regresi linear sederhana dari data sampel secara akurat. Melalui visualisasi grafis dan analogi masalah kontekstual, saya bertujuan memicu kemampuan berpikir kritis siswa dalam memaknai bagaimana sebuah garis lurus terbaik (best-fit line) dapat merepresentasikan sebaran data bivariat.</p></div>
+          <div class="analysis-item b"><h4>Kelebihan</h4><p>Kelebihan utama dari media pembelajaran yang saya kembangkan ini terletak pada pengintegrasian sintaks model Discovery Learning yang tertata secara eksplisit pada setiap transisi slide, sehingga alur berpikir siswa terbimbing dengan sangat runtut. Pengangkatan dua contoh kasus kontekstual yang sangat akrab dengan dunia remaja, yakni hubungan durasi bermain internet dengan waktu tidur, serta durasi olahraga dengan denyut nadi dari aplikasi smartwatch, berhasil meningkatkan motivasi intrinsik dan rasa ingin tahu peserta didik. Selain itu, keputusan saya untuk menampilkan ilustrasi visual koordinat Kartesius yang membandingkan variasi posisi garis beserta visualisasi residu positif-negatif sangat efektif dalam mempermudah siswa menangkap konsep abstrak "meminimalkan kuadrat residu" secara intuitif.</p></div>
+          <div class="analysis-item"><h4>Kekurangan</h4><p>Namun, saya mengevaluasi adanya kekurangan pada tahap data processing, khususnya pada slide yang menyajikan dua variasi rumus persamaan garis regresi secara bersamaan (versi kovarians dan versi jumlah kuadrat selisih). Penumpukan langkah-langkah komputasi yang panjang beserta deretan simbol statistik yang padat dalam satu tampilan slide tersebut berpotensi memicu beban kognitif berlebih (cognitive overload) bagi siswa. Keterbatasan ruang penjelasan visual antarlangkah pengerjaan rumus ini berisiko membuat peserta didik, terutama yang kemampuan dasar aljabarnya masih memerlukan intervensi, merasa bingung dan terintimidasi oleh kerumitan formula matematis sebelum mereka mulai mencoba mempraktikkannya di lembar kerja.</p></div>
+        </div>
+        <div class="pdf-block">
+          <iframe src="https://drive.google.com/file/d/19wSg_IIBEqyxXSNjNHGqtpYpyX28C_P_/preview" title="Media Pembelajaran Siklus 1" loading="lazy"></iframe>
+        </div>
+        <div class="pdf-actions">
+          <a class="pdf-button" href="https://drive.google.com/file/d/19wSg_IIBEqyxXSNjNHGqtpYpyX28C_P_/view?usp=drive_link" target="_blank" rel="noopener">Buka di Google Drive</a>
+          <a class="pdf-button secondary" href="https://drive.google.com/file/d/19wSg_IIBEqyxXSNjNHGqtpYpyX28C_P_/preview" target="_blank" rel="noopener">Drive Preview</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="artefak-panel" id="panel-s1-karya">
+    <div class="artefak-card">
+      <div class="artefak-card-header">
+        <div class="artefak-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+        </div>
+        <div>
+          <h3>Contoh Hasil Kerja Peserta Didik - Siklus 1</h3>
+          <p>Siklus 1 · Matematika</p>
+        </div>
+      </div>
+      <div class="artefak-card-body">
+        <div class="analysis-grid">
+          <div class="analysis-item"><h4>Kelebihan yang Tercermin</h4><p>Berdasarkan hasil pemeriksaan saya, pemahaman konseptual awal yang ditunjukkan oleh kelompok ini sudah sangat kuat dan terstruktur. Siswa mampu menggambarkan titik-titik pada diagram pencar dengan akurat, mengidentifikasi tren korelasi negatif lengkap dengan penjelasan kontekstual yang logis, serta memiliki intuisi visual yang baik saat memilih garis lurus terbaik (best-fit line). Selain itu, tingkat ketelitian numerik mereka dalam mengolah data bivariat di tabel bantu patut diapresiasi, karena seluruh perhitungan nilai penjumlahan, rata-rata, hingga nilai kovarians dan jumlah kuadrat selisih berhasil diselesaikan tanpa ada kekeliruan aritmatika sama sekali.</p></div>
+          <div class="analysis-item b"><h4>Area yang Perlu Ditingkatkan</h4><p>Area utama yang memerlukan bimbingan dan peningkatan terletak pada keterampilan manipulasi aljabar dasar siswa saat menyederhanakan persamaan garis di tahap akhir. Walaupun langkah substitusi nilai statistik mereka ke dalam rumus sudah sepenuhnya benar, siswa mengalami miskonsepsi aljabar yang cukup fatal karena secara keliru mengoperasikan koefisien variabel dengan penjumlahan bilangan konstanta. Akibatnya, alih-alih mempertahankan format fungsi linear yang tepat, mereka justru menggabungkan suku-suku tidak sejenis tersebut hingga menghasilkan kesimpulan yang salah berupa nilai konstanta murni. Untuk pembelajaran berikutnya, saya harus memberikan scaffolding tambahan berupa reviu singkat mengenai aturan operasi hitung aljabar dan struktur baku persamaan garis lurus.</p></div>
+        </div>
+        <div class="pdf-block">
+          <iframe src="https://drive.google.com/file/d/1PHslrGZr2Chm4cfJXDYs1zxnCepfR7N6/preview" title="Hasil Karya Siswa Siklus 1" loading="lazy"></iframe>
+        </div>
+        <div class="pdf-actions">
+          <a class="pdf-button" href="https://drive.google.com/file/d/1PHslrGZr2Chm4cfJXDYs1zxnCepfR7N6/view?usp=drive_link" target="_blank" rel="noopener">Buka di Google Drive</a>
+          <a class="pdf-button secondary" href="https://drive.google.com/file/d/1PHslrGZr2Chm4cfJXDYs1zxnCepfR7N6/preview" target="_blank" rel="noopener">Drive Preview</a>
+        </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="artefak-panel" id="panel-s1-dokumentasi">
+    <div class="artefak-card">
+      <div class="artefak-card-header">
+        <div class="artefak-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        </div>
+        <div>
+          <h3>Dokumentasi Pembelajaran - Siklus 1</h3>
+          <p>Siklus 1 · Matematika</p>
+        </div>
+      </div>
+      <div class="artefak-card-body">
+        <div class="analysis-grid">
+          <div class="analysis-item"><h4>Deskripsi Dokumentasi</h4><p>Dokumentasi pembelajaran pada Siklus 1 yang terlampir secara visual menampilkan dinamika suasana kelas XI-H di SMA Negeri 4 Kendari saat transisi dari kegiatan pembuka menuju kegiatan inti pembelajaran matematika. Pada rangkaian foto tersebut, tampak interaksi awal di mana saya sedang mengondisikan kelas di depan papan tulis, termasuk momen interaktif saat saya mengontrol jalannya kuis apersepsi bersama beberapa siswa yang berdiri di depan. Selain itu, foto dari sudut belakang memperlihatkan pemanfaatan media pembelajaran berbasis PPT yang diproyeksikan ke layar di depan kelas, di mana para peserta didik yang mengenakan seragam batik mulai memposisikan diri dalam format berkelompok, meskipun masih terlihat beberapa respons pasif dari siswa yang menopang kepala akibat kesiapan belajar yang belum sepenuhnya merata di awal sesi.</p></div>
+          <div class="analysis-item b"><h4>Refleksi</h4><p>Berdasarkan pengamatan terhadap suasana kelas serta merujuk pada hasil evaluasi mandiri saya, terdapat beberapa catatan reflektif krusial mengenai efektivitas manajemen kelas dan alokasi waktu. Penggunaan kuis digital interaktif pada tahap stimulation memang terbukti sangat berhasil membangkitkan gairah kompetisi dan memfokuskan kembali perhatian murid yang semula mengantuk atau mengobrol. Namun, aktivitas pembuka ini memakan durasi yang jauh lebih lama dari perencanaan awal, sehingga berimbas pada tidak selesainya pengerjaan LKPD kolaboratif dan hilangnya kesempatan untuk melakukan presentasi kelompok maupun pengisian exit ticket akibat keterbatasan waktu. Oleh karena itu, ke depannya saya merefleksikan pentingnya menyederhanakan aktivitas apersepsi menjadi pertanyaan lisan taktis, menata ulang posisi meja kelompok agar seluruh area kelas lebih mudah terjangkau oleh guru, serta memperkuat kontak mata demi memberikan instruksi bimbingan yang lebih efektif dan terarah.</p></div>
+        </div>
+        <div class="documentation-gallery">
+          <figure class="documentation-photo">
+            <a class="media-link" href="https://drive.google.com/file/d/1gjofdKVjN9Khd9HHI_3kkT71ycXA_SGa/view?usp=drive_link" target="_blank" rel="noopener">
+              <img src="https://drive.google.com/thumbnail?id=1gjofdKVjN9Khd9HHI_3kkT71ycXA_SGa&sz=s500" alt="Foto 1 dokumentasi siklus 1">
+            </a>
+            <figcaption>Foto 1 · Siklus 1</figcaption>
+          </figure>
+          <figure class="documentation-photo">
+            <a class="media-link" href="https://drive.google.com/file/d/1BBOrI7ewB7evo1y3MEo-JR5mbMuVM6Oo/view?usp=drive_link" target="_blank" rel="noopener">
+              <img src="https://drive.google.com/thumbnail?id=1BBOrI7ewB7evo1y3MEo-JR5mbMuVM6Oo&sz=s500" alt="Foto 2 dokumentasi siklus 1">
+            </a>
+            <figcaption>Foto 2 · Siklus 1</figcaption>
+          </figure>
+          <figure class="documentation-photo">
+            <a class="media-link" href="https://drive.google.com/file/d/1eNwcNsh8zh-rjv_6cw80KUdlRLiFo-PF/view?usp=drive_link" target="_blank" rel="noopener">
+              <img src="https://drive.google.com/thumbnail?id=1eNwcNsh8zh-rjv_6cw80KUdlRLiFo-PF&sz=s500" alt="Foto 3 dokumentasi siklus 1">
+            </a>
+            <figcaption>Foto 3 · Siklus 1</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="artefak-panel" id="panel-s2-rpp">
+    <div class="artefak-card">
+      <div class="artefak-card-header">
+        <div class="artefak-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        </div>
+        <div>
+          <h3>Modul Ajar - Siklus 2</h3>
+          <p>Siklus 2 · Matematika</p>
+        </div>
+      </div>
+      <div class="artefak-card-body">
+        <div class="analysis-grid">
+          <div class="analysis-item">
+            <h4>Konteks Artefak</h4>
+            <p>Artefak ini adalah Modul Ajar Matematika Fase F (Kelas XI) Semester Genap untuk materi Statistika Regresi dengan submateri 4.2.3 yaitu Interpolasi dan Ekstrapolasi. Perangkat ini saya susun dan implementasikan pada Praktik Pembelajaran Terbimbing Siklus 2 di SMA Negeri 4 Kendari untuk tahun ajaran 2025/2026 dengan alokasi waktu 1 pertemuan atau 2 JP (90 menit). Dokumen rancangan ini memuat komponen terstruktur mulai dari kompetensi awal prasyarat, profil lulusan, sarana prasarana, target karakteristik peserta didik, hingga skenario pengerjaan tugas kelompok berbasis platform digital.</p>
+          </div>
+          <div class="analysis-item b">
+            <h4>Tujuan Pembuatan</h4>
+            <p>Saya menyusun modul ajar ini sebagai perangkat operasional sekaligus pedoman tertulis dalam mengomandoi jalannya pembelajaran di kelas agar berjalan lebih sistematis dan terarah dibanding siklus sebelumnya. Secara substantif, tujuan pembuatan artefak ini adalah untuk memfasilitasi peserta didik mencapai Tujuan Pembelajaran (TP), yaitu membedakan konsep interpolasi dan ekstrapolasi berdasarkan hubungan dua variabel serta menggunakan persamaan regresi linear sederhana untuk melakukan prediksi nilai secara tepat dalam konteks permasalahan kehidupan nyata.</p>
+          </div>
+          <div class="analysis-item b">
+            <h4>Kelebihan</h4>
+            <p>Kelebihan utama dari rancangan modul ajar ini terletak pada struktur kegiatannya yang komprehensif dengan mengintegrasikan model Problem Based Learning (PBL) dan pendekatan Deep Learning guna memicu nalar kritis siswa. Skenario pembelajaran disusun secara kontekstual menggunakan visualisasi PowerPoint dan orientasi masalah berupa data riil hubungan lama waktu belajar mandiri di rumah dengan capaian nilai tes matematika, yang terbukti sukses menarik perhatian dan melibatkan murid sejak awal. Modul ini juga telah dilengkapi rancangan variasi asesmen yang matang, mulai dari asesmen diagnostik lisan di awal sesi hingga asesmen formatif berkala berupa LKPD kelompok dan refleksi exit ticket berbasis Google Form.</p>
+          </div>
+          <div class="analysis-item">
+            <h4>Kekurangan</h4>
+            <p>Kekurangan yang saya evaluasi dari dokumen modul ajar ini terletak pada perencanaan alokasi waktu di setiap tahapan kegiatan inti yang ternyata masih terlalu padat dan kurang realistis untuk dieksekusi seutuhnya di lapangan. Akibat dari pembagian durasi yang belum sepenuhnya ideal ini, fase menganalisis dan mengevaluasi proses pemecahan masalah tidak dapat terlaksana secara maksimal di kelas. Beban rancangan aktivitas yang terlampau banyak juga membuat soal latihan mandiri individu yang telah dijadwalkan di dalam modul akhirnya sama sekali tidak sempat diberikan, serta penutupan kelas seperti kegiatan penarikan kesimpulan terpaksa berjalan sangat singkat.</p>
+          </div>
+          <div class="analysis-item">
+            <h4>Kendala Penyusunan dan Implementasi</h4>
+            <p>Kendala terbesar yang saya hadapi dalam menyusun modul ajar ini adalah kesulitan memprediksi secara akurat dinamika durasi transisi antar-sintaks PBL, terutama saat membagi porsi waktu antara fase diskusi kelompok dengan kegiatan penutup kelas. Saat menyusun perangkat, saya kurang memperhitungkan bahwa muatan aktivitas perhitungan persamaan regresi pada lampiran LKPD akan menyita banyak waktu pengerjaan siswa. Selain itu, saya belum merumuskan strategi cadangan (backup plan) yang matang secara tertulis di dalam modul untuk mengantisipasi pemangkasan langkah pembelajaran apabila waktu di kelas habis setelah sesi presentasi kelompok.</p>
+          </div>
+          <div class="analysis-item b">
+            <h4>Landasan Teori &amp; Pedagogi</h4>
+            <p>Secara pedagogis, modul ajar ini mengakar kuat pada model Problem Based Learning (PBL) dan pendekatan Deep Learning demi menggeser paradigma belajar dari sekadar hafalan rumus menuju pemahaman prediktif yang bermakna. Landasan teoritis utama yang diterapkan adalah Teori Belajar Konstruktivisme melalui strategi pembelajaran kolaboratif dan pemberian scaffolding bertahap menggunakan pertanyaan penuntun. Melalui pembentukan kelompok kecil yang heterogen untuk memecahkan masalah kontekstual, modul ini dirancang agar siswa dapat saling membantu membangun pengetahuannya sendiri dalam menentukan garis regresi serta menilai kewajaran hasil prediksi interpolasi maupun ekstrapolasi.</p>
+          </div>
+          <div class="analysis-item b">
+            <h4>Faktor Keberhasilan</h4>
+            <p>Faktor penentu keberhasilan eksekusi modul ini adalah modal kesiapan belajar (readiness) peserta didik yang jauh lebih matang karena telah memiliki bekal konsep dasar metode kuadrat terkecil dari pembelajaran Siklus 1. Pada saat tahap apersepsi lisan dijalankan sesuai rencana modul, murid dapat merespons dan menjawab pertanyaan pemantik dengan cukup baik setelah diberikan petunjuk singkat. Selain itu, tingginya partisipasi aktif murid dalam berdiskusi kelompok, keberanian mereka mengajukan pertanyaan konseptual, serta antusiasme yang baik saat mendengarkan dan menanggapi presentasi kelompok lain menjadi indikator keberhasilan interaksi yang dirancang dalam modul ini.</p>
+          </div>
+          <div class="analysis-item">
+            <h4>Kaitan dengan Mata Kuliah Terintegrasi</h4>
+            <p>Modul ajar ini menunjukkan kaitan yang sangat erat dengan mata kuliah "Pembelajaran Mendalam dan Asesmen Dasar" yang sedang saya tempuh. Prinsip Pembelajaran Mendalam (Deep Learning) sukses diintegrasikan melalui perancangan Kriteria Ketercapaian Tujuan Pembelajaran (KKTP) dan instrumen yang menuntut peserta didik menginterpretasikan hasil serta menilai kewajaran sebuah prediksi matematika secara logis. Sementara itu, konsep Asesmen Dasar diwujudkan secara komprehensif melalui perencanaan tiga jenis penilaian, yaitu asesmen diagnostik lisan di awal, asesmen formatif proses menggunakan rubrik penilaian LKPD kelompok, serta asesmen reflektif berupa exit ticket via Google Form, meskipun eksekusi akhirnya di kelas masih perlu diefektifkan akibat kendala manajemen waktu.</p>
+          </div>
+        </div>
+        <div class="ornament-divider"><hr><span>Dokumen Artefak Siklus 2</span><hr></div>
+        <div class="pdf-block">
+          <iframe src="https://drive.google.com/file/d/1tCNXSEeW4Q7q2zMaukdUP2Rz_iSl9O3L/preview" title="Modul Ajar Siklus 2" loading="lazy"></iframe>
+        </div>
+        <div class="pdf-actions">
+          <a class="pdf-button" href="https://drive.google.com/file/d/1tCNXSEeW4Q7q2zMaukdUP2Rz_iSl9O3L/view?usp=drive_link" target="_blank" rel="noopener">Buka di Google Drive</a>
+          <a class="pdf-button secondary" href="https://drive.google.com/file/d/1tCNXSEeW4Q7q2zMaukdUP2Rz_iSl9O3L/preview" target="_blank" rel="noopener">Drive Preview</a>
+        </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="artefak-panel" id="panel-s2-lkpd">
+    <div class="artefak-card">
+      <div class="artefak-card-header">
+        <div class="artefak-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        </div>
+        <div>
+          <h3>Rancangan LKPD - Siklus 2</h3>
+          <p>Siklus 2 · Matematika</p>
+        </div>
+      </div>
+      <div class="artefak-card-body">
+        <div class="analysis-grid">
+          <div class="analysis-item"><h4>Konteks Artefak</h4><p>Lembar kerja yang saya kembangkan untuk Siklus 2 ini merupakan Lembar Kerja Peserta Didik (LKPD) Matematika Fase F (Kelas XI) SMA Kurikulum Merdeka yang berfokus pada subtopik Interpolasi dan Ekstrapolasi dalam Statistika Regresi untuk Tahun Ajaran 2025/2026. Artefak ini secara sitematis dibagi menjadi dua bagian utama, di mana Bagian 1 mengarahkan siswa untuk memantapkan kembali kecakapan menentukan persamaan garis regresi linear, sedangkan Bagian 2 menantang siswa mengeksplorasi prediksi data bivariat, mengklasifikasikan jenis prediksi berdasarkan batas rentang domain, serta menalar validitas hasil prediksi tersebut. Instrumen ini saya fungsikan sebagai panduan aktivitas kelompok kolaboratif agar siswa dapat melatih kemampuan numerasi dan penalaran statistik mereka secara terarah.</p></div>
+          <div class="analysis-item b"><h4>Tujuan Pembuatan</h4><p>Saya menyusun LKPD ini dengan tujuan utama agar peserta didik dapat memahami secara mendalam bahwa model persamaan garis regresi yang telah mereka temukan memiliki fungsi praktis untuk memprediksi kecenderungan data di masa depan. Melalui pengangkatan situasi masalah kontekstual yang sangat melekat dengan keseharian mereka, yaitu hubungan durasi waktu belajar mandiri di rumah dengan capaian nilai tes matematika, saya bertujuan membimbing siswa agar terampil menghitung nilai estimasi interpolasi maupun ekstrapolasi, sekaligus melatih sensitivitas mereka dalam membedakan karakteristik data yang berada di dalam maupun di luar jangkauan sampel asli.</p></div>
+          <div class="analysis-item b"><h4>Kelebihan</h4><p>Kelebihan utama dari lembar kerja Siklus 2 ini adalah adanya perbaikan taktis yang saya lakukan berdasarkan evaluasi dari siklus sebelumnya, di mana pada Bagian 1 saya memberikan instruksi eksplisit untuk "pilih salah satu rumus" dalam mencari garis regresi linear. Langkah ini terbukti sangat efektif mengurangi beban kognitif mekanis (cognitive overload) yang sempat dialami siswa pada pembelajaran lalu. Selain itu, kelebihan lainnya terletak pada penguatan aspek berpikir kritis tingkat tinggi (HOTS) pada Bagian 2 nomor 4, di mana saya menantang siswa mengkritisi apakah prediksi ekstrapolasi (x=6 jam) sudah pasti akurat, sehingga memicu ruang diskusi konseptual yang sangat kaya di antara anggota kelompok.</p></div>
+          <div class="analysis-item"><h4>Kekurangan</h4><p>Namun, saya melihat kekurangan pada lembar kerja ini masih terletak pada dominasi aspek prosedural di Bagian 1, yang mengharuskan siswa melengkapi tabel penuntun dan substitusi rumus dari awal lagi. Bagi kelompok siswa yang sudah mahir di Siklus 1, pengulangan komputasi baris demi baris ini cukup menyita durasi pengerjaan yang berharga dan berisiko memicu kejenuhan sebelum mereka menyentuh esensi materi interpolasi. Di samping itu, tata letak kolom penulisan "Alasan" pada tabel klasifikasi jenis prediksi di Bagian 2 dirancang agak terlalu sempit, yang mana hal tersebut berpotensi membatasi siswa dalam menguraikan argumen matematis mereka secara leluasa.</p></div>
+          <div class="analysis-item"><h4>Landasan Teori</h4><p>Secara pedagogis, desain LKPD ini didasarkan pada Teori Belajar Konstruktivisme dan kerangka Kognitivisme, di mana saya memfasilitasi siswa untuk memperluas skema pemahaman statistik mereka melalui proses asimilasi dan akomodasi konsep prediksi berdasarkan model yang sudah ada. Sintaks model Problem-Based Learning (PBL) tercermin konsisten melalui pengajuan "Situasi Masalah" guru dan murid di awal aktivitas sebagai pemantik penyelidikan kelompok. Pendekatan penataan kontennya pun bergerak runtut sesuai prinsip perkembangan kognitif, bermula dari pengerjaan prosedural yang konkret (menghitung persamaan) menuju pemaknaan konsep yang abstrak dan analitis (menilai reliabilitas ekstrapolasi).</p></div>
+          <div class="analysis-item b"><h4>Kaitan dengan Mata Kuliah</h4><p>Rancangan lembar kerja ini merefleksikan keterkaitan erat dengan mata kuliah Pembelajaran Mendalam dan Asesmen Dasar serta Pemahaman tentang Peserta Didik dalam Pembelajaran. Prinsip Pembelajaran Mendalam terwujud nyata ketika siswa tidak hanya dilatih menjadi kalkulator berjalan untuk menghitung prediksi, tetapi dituntut meresapi keterbatasan interpretasi matematika di dunia nyata saat menghadapi data di luar rentang sampel. Sementara itu, penentuan topik waktu belajar vs nilai ujian menunjukkan penerapan Pemahaman Peserta Didik dan Asesmen Dasar yang tepat sasaran, sebab instrumen asesmen formatif proses ini dikemas menggunakan isu akademis yang sangat dekat dengan motivasi, fase perkembangan, serta realitas psikologis siswa SMA.</p></div>
+        </div>
+        <div class="pdf-block">
+          <iframe src="https://drive.google.com/file/d/1wYQ1WtfUuuM_F9AwDF8X0M8Mpnc0gwLZ/preview" title="Rancangan LKPD Siklus 2" loading="lazy"></iframe>
+        </div>
+        <div class="pdf-actions">
+          <a class="pdf-button" href="https://drive.google.com/file/d/1wYQ1WtfUuuM_F9AwDF8X0M8Mpnc0gwLZ/view?usp=drive_link" target="_blank" rel="noopener">Buka di Google Drive</a>
+          <a class="pdf-button secondary" href="https://drive.google.com/file/d/1wYQ1WtfUuuM_F9AwDF8X0M8Mpnc0gwLZ/preview" target="_blank" rel="noopener">Drive Preview</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="artefak-panel" id="panel-s2-media">
+    <div class="artefak-card">
+      <div class="artefak-card-header">
+        <div class="artefak-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        </div>
+        <div>
+          <h3>Media Pembelajaran - Siklus 2</h3>
+          <p>Siklus 2 · Matematika</p>
+        </div>
+      </div>
+      <div class="artefak-card-body">
+        <div class="analysis-grid">
+          <div class="analysis-item"><h4>Konteks Artefak</h4><p>Media pembelajaran (PPT) yang saya rancang ini merupakan alat bantu visual untuk mata pelajaran Matematika Fase F (Kelas XI) di SMA Negeri 4 Kendari pada Tahun Pelajaran 2025/2026, yang secara khusus membahas Statistika Regresi pada Submateri 4.2.3 yaitu Interpolasi dan Ekstrapolasi. Media ini didesain untuk mengawal satu pertemuan pembelajaran berdurasi 2 JP (90 menit) dengan mengimplementasikan model Problem Based Learning (PBL). Struktur penataan konten di dalamnya saya susun secara sistematis, yang mencakup penyampaian tujuan pembelajaran, reviu materi prasyarat pertemuan lalu, penjelasan konseptual perbedaan interpolasi dan ekstrapolasi lewat grafik, orientasi situasi masalah, instruksi pengerjaan kelompok, latihan mandiri individu, hingga refleksi penutup memanfaatkan exit ticket digital berbasis kode QR.</p></div>
+          <div class="analysis-item b"><h4>Tujuan Pembuatan</h4><p>Saya mengembangkan media pembelajaran (PPT) ini dengan tujuan utama menyediakan jangkar visual yang dinamis dan interaktif untuk memandu jalannya proses pembelajaran yang berpusat pada murid. Secara substantif, media ini dibuat untuk memfasilitasi ketercapaian dua tujuan pembelajaran utama, yaitu memampukan peserta didik membedakan konsep interpolasi dan ekstrapolasi berdasarkan rentang data sampel, serta melatih mereka menggunakan model persamaan regresi linear untuk melakukan estimasi sekaligus menilai kewajaran hasil prediksi tersebut secara kritis. Melalui pengangkatan isu kontekstual yang dekat dengan dinamika akademik mereka, seperti hubungan waktu belajar mandiri dengan capaian nilai tes, saya bertujuan memantik kesadaran siswa tentang manfaat praktis ilmu statistika dalam memproyeksikan data.</p></div>
+          <div class="analysis-item b"><h4>Kelebihan</h4><p>Kelebihan utama dari media pembelajaran (PPT) yang saya kembangkan pada Siklus 2 ini terletak pada visualisasi komparasi konsep yang sangat tegas, jernih, dan mudah dicerna oleh peserta didik. Penggunaan ilustrasi grafik bivariat yang dilengkapi dengan penanda bendera batas bawah dan batas atas terbukti sangat efektif membantu siswa mengabstraksikan formula rentang domain secara intuitif sebelum mereka melakukan klasifikasi jenis prediksi. Selain itu, perbaikan taktis yang saya lakukan dengan menyederhanakan visualisasi langkah pengerjaan rumus matematika, berupa penayangan template substitusi nilai yang bersih tanpa penumpukan lambang statistik yang kompleks seperti pada siklus pertama, sukses meminimalkan beban kognitif (cognitive overload) siswa di awal fase pengerjaan tugas</p></div>
+          <div class="analysis-item"><h4>Kekurangan</h4><p>Namun, saya mengevaluasi adanya kekurangan pada bagian orientasi masalah, di mana penyajian kasus hubungan lama waktu belajar dan nilai tes matematika masih ditampilkan secara monoton dalam bentuk tabel angka bivariat murni tanpa disertai visualisasi grafik diagram pencar pendukung. Ketiadaan representasi piktorial di awal sintaks PBL ini berisiko kurang optimal dalam memicu ketertarikan awal bagi kelompok siswa yang memiliki kecenderungan gaya belajar visual. Di samping itu, penumpukan teks yang relatif padat pada slide latihan mandiri dan kesimpulan bersama berpotensi mengurangi daya tangkap serta fokus peserta didik apabila dinamika manajemen alokasi waktu di akhir sesi kelas berjalan terlalu singkat.</p></div>
+        </div>
+        <div class="pdf-block">
+          <iframe src="https://drive.google.com/file/d/1HcbcZd24t-SYjuX4iexqcg5IsPY0BoxP/preview" title="Media Pembelajaran Siklus 2" loading="lazy"></iframe>
+        </div>
+        <div class="pdf-actions">
+          <a class="pdf-button" href="https://drive.google.com/file/d/1HcbcZd24t-SYjuX4iexqcg5IsPY0BoxP/view?usp=sharing" target="_blank" rel="noopener">Buka di Google Drive</a>
+          <a class="pdf-button secondary" href="https://drive.google.com/file/d/1HcbcZd24t-SYjuX4iexqcg5IsPY0BoxP/preview" target="_blank" rel="noopener">Drive Preview</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="artefak-panel" id="panel-s2-karya">
+    <div class="artefak-card">
+      <div class="artefak-card-header">
+        <div class="artefak-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+        </div>
+        <div>
+          <h3>Contoh Hasil Kerja Peserta Didik - Siklus 2</h3>
+          <p>Siklus 2 · Matematika</p>
+        </div>
+      </div>
+      <div class="artefak-card-body">
+        <div class="analysis-grid">
+          <div class="analysis-item"><h4>Kelebihan yang Tercermin</h4><p>Berdasarkan hasil pemeriksaan saya terhadap hasil kerja siswa (LKPD) Kelompok 2, terlihat adanya peningkatan kompetensi aljabar dan numerasi yang sangat signifikan dibandingkan dengan siklus sebelumnya. Siswa menunjukkan ketelitian yang tinggi dalam melengkapi tabel bantu komputasi, menghitung nilai rata-rata, serta menyelesaikan substitusi rumus jumlah kuadrat selisih hingga berhasil menemukan persamaan garis regresi secara tepat dan sistematis. Lebih dari itu, aspek penalaran konseptual mereka sudah berada pada tingkat yang matang, di mana mereka mampu mengklasifikasikan jenis interpolasi dan ekstrapolasi berdasarkan batasan domain data asli dengan alasan yang logis, serta memberikan argumen kritis yang sangat kontekstual mengenai ketidakpastian akurasi pada prediksi ekstrapolasi.</p></div>
+          <div class="analysis-item b"><h4>Area yang Perlu Ditingkatkan</h4><p>Area yang dapat ditingkatkan dari hasil kerja siswa (LKPD) ini adalah kedalaman analisis konseptual terkait batasan kontekstual nilai ekstrapolasi serta konsistensi dalam penggunaan notasi matematika. Pada Bagian 2 nomor 4, meskipun siswa sudah tepat berargumen bahwa hasil ekstrapolasi tidak pasti akurat karena berada di luar jangkauan data sampel, mereka dapat dibimbing lebih jauh untuk mengkritisi batas logis dari variabel nilai matematika itu sendiri (di mana nilai ujian memiliki batas maksimal 100), sehingga siswa menyadari bahwa model linear memiliki keterbatasan nyata di luar jangkauan data asli.</p></div>
+        </div>
+        <div class="pdf-block">
+          <iframe src="https://drive.google.com/file/d/1aGkRwtGIu3TV95H1VhVwtrUkTnFMyGQN/preview" title="Hasil Karya Siswa Siklus 2" loading="lazy"></iframe>
+        </div>
+        <div class="pdf-actions">
+          <a class="pdf-button" href="https://drive.google.com/file/d/1aGkRwtGIu3TV95H1VhVwtrUkTnFMyGQN/view?usp=sharing" target="_blank" rel="noopener">Buka di Google Drive</a>
+          <a class="pdf-button secondary" href="https://drive.google.com/file/d/1aGkRwtGIu3TV95H1VhVwtrUkTnFMyGQN/preview" target="_blank" rel="noopener">Drive Preview</a>
+        </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="artefak-panel" id="panel-s2-dokumentasi">
+    <div class="artefak-card">
+      <div class="artefak-card-header">
+        <div class="artefak-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        </div>
+        <div>
+          <h3>Dokumentasi Pembelajaran - Siklus 2</h3>
+          <p>Siklus 2 · Matematika</p>
+        </div>
+      </div>
+      <div class="artefak-card-body">
+        <div class="analysis-grid">
+          <div class="analysis-item"><h4>Deskripsi Dokumentasi</h4><p>Dokumentasi pembelajaran pada Siklus 2 menunjukkan perkembangan iklim belajar yang jauh lebih aktif, dinamis, dan terorganisasi di kelas XI-H SMA Negeri 4 Kendari. Pada rangkaian foto tersebut, tampak jelas tingginya keterlibatan peserta didik yang mengenakan seragam putih abu-abu saat bekerja bersama dan saling bertukar pikiran dalam aktivitas diskusi kelompok untuk menyelesaikan Lembar Kerja Peserta Didik (LKPD). Esensi dari penerapan model Problem Based Learning (PBL) ini terdokumentasikan dengan sangat baik pada fase menyajikan hasil, di mana perwakilan kelompok tampil dengan penuh percaya diri di depan kelas untuk menjelaskan hasil analisis regresi serta penentuan jenis prediksi mereka di samping paparan proyektor, sementara saya mendampingi dan mengarahkan jalannya interaksi antar-murid tersebut.</p></div>
+          <div class="analysis-item b"><h4>Refleksi</h4><p>Berdasarkan potret aktivitas kelas tersebut yang diselaraskan dengan hasil evaluasi mandiri, saya merefleksikan bahwa pembelajaran di Siklus 2 ini mengalami peningkatan kualitas yang signifikan dibandingkan siklus sebelumnya, terutama dalam hal kesiapan belajar murid. Berbekal pemahaman dari pertemuan lalu, peserta didik menunjukkan respon yang sangat positif, lebih berani mengajukan pertanyaan konseptual, serta aktif mengonstruksi pemahaman mereka saat membedakan rentang interpolasi dan ekstrapolasi secara berkelompok. Namun, kendala utama yang masih muncul di kelas adalah masalah efisiensi manajemen alokasi waktu; durasi diskusi dan presentasi yang cukup panjang menyebabkan fase menganalisis-mengevaluasi serta pemberian latihan mandiri individu tidak dapat terlaksana secara maksimal di akhir sesi. Sebagai langkah perbaikan, saya harus lebih memperketat batas waktu di setiap alur transisi antarkegiatan, merancang beban aktivitas LKPD yang lebih ringkas dan fokus pada inti materi, serta menyiapkan strategi cadangan yang taktis agar kegiatan penutup dan refleksi dapat berjalan secara utuh.</p></div>
+        </div>
+        <div class="documentation-gallery">
+          <figure class="documentation-photo">
+            <a class="media-link" href="https://drive.google.com/file/d/1fJIfNjNBJ-TI1HAp404hje_ojoGU8_jH/view?usp=drive_link" target="_blank" rel="noopener">
+              <img src="https://drive.google.com/thumbnail?id=1fJIfNjNBJ-TI1HAp404hje_ojoGU8_jH&sz=s500" alt="Foto 1 dokumentasi siklus 2">
+            </a>
+            <figcaption>Foto 1 · Siklus 2</figcaption>
+          </figure>
+          <figure class="documentation-photo">
+            <a class="media-link" href="https://drive.google.com/file/d/1qH0LohQAN-hY57t_0DdgLaXesBoygw23/view?usp=drive_link" target="_blank" rel="noopener">
+              <img src="https://drive.google.com/thumbnail?id=1qH0LohQAN-hY57t_0DdgLaXesBoygw23&sz=s500" alt="Foto 2 dokumentasi siklus 2">
+            </a>
+            <figcaption>Foto 2 · Siklus 2</figcaption>
+          </figure>
+          <figure class="documentation-photo">
+            <a class="media-link" href="https://drive.google.com/file/d/1nbveJ2PXm28qWTtWHiSyd27inpH4hc9D/view?usp=drive_link" target="_blank" rel="noopener">
+              <img src="https://drive.google.com/thumbnail?id=1nbveJ2PXm28qWTtWHiSyd27inpH4hc9D&sz=s500" alt="Foto 3 dokumentasi siklus 2">
+            </a>
+            <figcaption>Foto 3 · Siklus 2</figcaption>
+          </figure>
+        </div>      
+      </div>
+    </div>
+  </div>
+
+  <div class="artefak-panel" id="panel-s3-rpp">
+    <div class="artefak-card">
+      <div class="artefak-card-header">
+        <div class="artefak-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        </div>
+        <div>
+          <h3>Modul Ajar - Siklus 3</h3>
+          <p>Siklus 3 · Matematika</p>
+        </div>
+      </div>
+      <div class="artefak-card-body">
+        <div class="analysis-grid">
+          <div class="analysis-item">
+            <h4>Konteks Artefak</h4>
+            <p>Perangkat yang saya rancang ini merupakan modul ajar Matematika Fase F (Kelas XI) Semester Genap di SMA Negeri 4 Kendari, yang secara khusus membahas materi Statistika Regresi dengan fokus pada submateri Analisis Korelasi. Di dalam modul ini, saya memetakan materi secara terstruktur meliputi Koefisien Korelasi Pearson dan Koefisien Determinasi untuk satu kali pertemuan dengan alokasi waktu 2 JP (90 menit). Seluruh komponen perencanaan, mulai dari pemetaan kompetensi awal, dimensi profil lulusan, karakteristik kesiapan peserta didik, hingga instrumen asesmen formal, telah saya integrasikan secara komprehensif di dalamnya.</p>
+          </div>
+          <div class="analysis-item b">
+            <h4>Tujuan Pembuatan</h4>
+            <p>Saya menyusun modul ajar ini sebagai panduan operasional mengajar yang sistematis untuk mengawal pelaksanaan Praktik Pembelajaran Terbimbing Siklus 3 agar berjalan lebih efektif, terukur, dan berpusat pada murid. Tujuan utama saya adalah memfasilitasi peserta didik agar mampu menganalisis arah dan kekuatan hubungan korelasi antarvariabel melalui pengamatan diagram pencar secara logis. Melalui rancangan ini, saya ingin membimbing murid agar tidak hanya terampil menghitung nilai koefisien korelasi, tetapi juga mampu menginterpretasikan hasil dan menarik kesimpulan kontekstual dalam kehidupan sehari-hari melalui kerja kelompok yang kolaboratif.</p>
+          </div>
+          <div class="analysis-item b">
+            <h4>Kelebihan</h4>
+            <p>Kelebihan utama yang saya rasakan dalam implementasi modul ini adalah keberhasilan eksekusi alur kegiatan inti yang berjalan jauh lebih optimal, di mana seluruh tahapan sintaks Problem Based Learning (PBL) dapat terlaksana secara tuntas. Berdasarkan refleksi yang saya lakukan, penyajian masalah kontekstual mengenai hubungan lama penggunaan smartphone dan jumlah langkah kaki terbukti sangat efektif menarik perhatian serta memicu keterlibatan aktif siswa sejak awal pembelajaran. Selain itu, keputusan saya untuk mengintegrasikan teknologi digital berupa Google Form untuk tugas mandiri dan refleksi exit ticket sukses menjadi solusi taktis untuk tetap menjaring data pemahaman siswa di tengah keterbatasan waktu.</p>
+          </div>
+          <div class="analysis-item">
+            <h4>Kekurangan</h4>
+            <p>Kekurangan yang masih menjadi bahan evaluasi pribadi saya terletak pada manajemen alokasi waktu di bagian kegiatan penutup yang berjalan relatif singkat. Meskipun seluruh tahapan inti PBL berhasil dituntaskan, porsi waktu yang tersita pada fase diskusi kelompok, presentasi, dan pengerjaan latihan mandiri di akhir kegiatan inti memakan durasi yang cukup dominan. Akibatnya, saya kurang memiliki ruang yang cukup jika ingin melakukan penarikan kesimpulan bersama murid serta penyampaian rencana tindak lanjut secara lebih runtut dan mendalam di akhir sesi.</p>
+          </div>
+          <div class="analysis-item">
+            <h4>Kendala Penyusunan dan Implementasi</h4>
+            <p>Tantangan terbesar yang saya hadapi saat menyusun modul ini adalah merumuskan pembagian batas waktu yang proporsional pada setiap tahap agar kegiatan penutup tidak terburu-buru. Saya harus memutar otak untuk mengemas pertanyaan dan instruksi di dalam LKPD agar tetap fokus pada inti konsep korelasi, tanpa membuat waktu diskusi murid habis terkuras hanya untuk kalkulasi aritmatika tabel bantu yang padat. Selain itu, saya juga ditantang untuk menyiapkan strategi cadangan yang adaptif guna mengantisipasi jika dinamika kelas berjalan di luar estimasi waktu yang telah ditentukan.</p>
+          </div>
+          <div class="analysis-item b">
+            <h4>Landasan Teori &amp; Pedagogi</h4>
+            <p>Dalam merancang modul ini, saya secara konsisten menerapkan model Problem Based Learning (PBL) dengan pendekatan Deep Learning (Pembelajaran Mendalam) serta strategi scaffolding bertahap. Secara teoritis, desain ini berpijak pada Teori Belajar Konstruktivisme Sosial, di mana saya memosisikan diri sebagai fasilitator yang mendorong siswa mengonstruksi pemahaman matematis mereka melalui interaksi aktif dengan rekan sebaya. Melalui LKPD berbasis data bivariat nyata, saya berhasil mengarahkan siswa untuk menafsirkan arah korelasi, memahami rentang nilai koefisien, hingga merekonstruksi makna kontribusi variabel melalui rumus koefisien determinasi secara bermakna.</p>
+          </div>
+          <div class="analysis-item b">
+            <h4>Faktor Keberhasilan</h4>
+            <p>Faktor penentu keberhasilan dalam pelaksanaan pembelajaran ini adalah tingginya modal kesiapan belajar dan respons positif dari peserta didik yang sudah adaptif dengan pola mengajar saya dari siklus sebelumnya. Saat proses pembelajaran berlangsung, murid-murid terlihat sangat siap menerima apersepsi, aktif berdiskusi dalam kelompok, serta fokus saat menyelesaikan soal latihan mandiri. Selain itu, penguasaan emosi serta ketepatan saya dalam memberikan petunjuk atau bantuan (clue) singkat saat berkeliling membimbing penyelidikan kelompok juga menjadi faktor krusial yang menjaga iklim kelas tetap kondusif.</p>
+          </div>
+          <div class="analysis-item">
+            <h4>Kaitan dengan Mata Kuliah Terintegrasi</h4>
+            <p>Modul ajar yang saya kembangkan ini merupakan wujud implementasi nyata yang sangat selaras dengan prinsip-prinsip dalam mata kuliah Pembelajaran Mendalam dan Asesmen Dasar. Konsep Pembelajaran Mendalam saya wujudkan dengan menuntut siswa tidak sekadar menghitung rumus secara mekanis, melainkan harus mampu memaknai arti koefisien determinasi (seperti kontribusi 85% waktu belajar terhadap nilai) secara logis. Sementara itu, prinsip Asesmen Dasar saya terapkan secara komprehensif melalui tiga lapis penilaian: asesmen diagnostik lisan di awal, asesmen formatif proses berbasis rubrik LKPD kelompok, hingga asesmen mandiri dan reflektif di akhir sesi menggunakan Google Form.</p>
+          </div>
+        </div>
+        <div class="ornament-divider"><hr><span>Dokumen Artefak Siklus 3</span><hr></div>
+        <div class="pdf-block">
+          <iframe src="https://drive.google.com/file/d/12mpmAiUGFlzvdGt8mwaqOawiqsPSdVT-/preview" title="Modul Ajar Siklus 3" loading="lazy"></iframe>
+        </div>
+        <div class="pdf-actions">
+          <a class="pdf-button" href="https://drive.google.com/file/d/12mpmAiUGFlzvdGt8mwaqOawiqsPSdVT-/view?usp=sharing" target="_blank" rel="noopener">Buka di Google Drive</a>
+          <a class="pdf-button secondary" href="https://drive.google.com/file/d/12mpmAiUGFlzvdGt8mwaqOawiqsPSdVT-/preview" target="_blank" rel="noopener">Drive Preview</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="artefak-panel" id="panel-s3-lkpd">
+    <div class="artefak-card">
+      <div class="artefak-card-header">
+        <div class="artefak-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        </div>
+        <div>
+          <h3>Rancangan LKPD - Siklus 3</h3>
+          <p>Siklus 3 · Matematika</p>
+        </div>
+      </div>
+      <div class="artefak-card-body">
+        <div class="analysis-grid">
+          <div class="analysis-item"><h4>Konteks Artefak</h4><p>Lembar kerja yang saya rancang untuk Siklus 3 ini merupakan Lembar Kerja Peserta Didik (LKPD) Matematika Fase F (Kelas XI) SMA Kurikulum Merdeka yang berfokus pada materi Statistika Regresi, khususnya subtopik Analisis Korelasi untuk Tahun Ajaran 2025/2026. LKPD ini disusun secara sistematis ke dalam tiga bagian utama, yaitu pengisian tabel bantu komputasi bivariat, penentuan nilai dan interpretasi Koefisien Korelasi Pearson, serta penentuan nilai dan interpretasi Koefisien Determinasi. Perangkat ini saya fungsikan sebagai instrumen panduan aktivitas kelompok kolaboratif guna mengarahkan pemahaman siswa mengenai arah dan kekuatan hubungan antarvariabel secara kuantitatif.</p></div>
+          <div class="analysis-item b"><h4>Tujuan Pembuatan</h4><p>Saya menyusun LKPD ini dengan tujuan utama memfasilitasi peserta didik agar dapat memahami secara mendalam bahwa hubungan logis antara dua variabel dapat diukur dan dibuktikan secara akurat melalui nilai koefisien korelasi dan koefisien determinasi. Melalui lembar kerja ini, saya ingin membimbing siswa agar tidak sekadar terampil menghitung nilai statistik secara prosedural, melainkan mampu menginterpretasikan makna kontekstual di balik angka yang diperoleh. Kasus riil yang saya angkat, yaitu hubungan durasi penggunaan smartphone dengan jumlah langkah kaki harian siswa, sengaja dipilih agar relevan dengan pola hidup, kesehatan, dan realitas keseharian remaja di era digital.</p></div>
+          <div class="analysis-item b"><h4>Kelebihan</h4><p>Kelebihan utama dari lembar kerja pada Siklus 3 ini terletak pada efisiensi penyajian data bivariat yang hanya menggunakan 4 pasangan data dengan angka yang bulat, sehingga sangat taktis dalam meminimalkan beban komputasi manual siswa saat mengisi tabel bantu. Struktur LKPD ini juga sangat kuat dalam menstimulasi penalaran tingkat tinggi (HOTS), karena menyediakan ruang reflektif bagi siswa untuk menguraikan interpretasi dari nilai korelasi negatif yang dihasilkan serta persentase kontribusinya melalui koefisien determinasi. Selain itu, alur perancangan dari pengisian data dasar menuju rumus formal Pearson tersusun secara runtut, memudahkan siswa melakukan substitusi nilai secara mandiri dalam kelompoknya.</p></div>
+          <div class="analysis-item"><h4>Kekurangan</h4><p>Namun, saya mengevaluasi adanya kekurangan teknis redaksional yang cukup krusial pada Bagian 3, di mana tertulis rumus "koefisien korelasi = r^2 x 100\%" padahal judul rubrik dan esensi substansinya adalah mencari nilai Koefisien Determinasi. Kekeliruan penulisan nomenklatur rumus ini berpotensi memicu kebingungan kognitif atau miskonsepsi bagi peserta didik jika tidak diklarifikasi secara langsung saat pembelajaran. Di samping itu, LKPD ini langsung melompat pada aspek kalkulasi rumus formal tanpa menjembataninya dengan visualisasi diagram pencar terlebih dahulu, sehingga siswa kehilangan kesempatan untuk mengonfirmasi tren hubungan data secara intuitif-visual sebelum membuktikannya secara matematis.</p></div>
+          <div class="analysis-item"><h4>Landasan Teori</h4><p>Secara pedagogis, desain LKPD ini berpijak pada Teori Belajar Konstruktivisme, di mana siswa diposisikan sebagai subjek aktif yang membangun pengetahuan statistik mereka mengenai kekuatan hubungan variabel melalui pemecahan masalah autentik. Penerapan model Problem-Based Learning (PBL) terlihat konsisten dari penempatan "Situasi Masalah" mengenai guru olahraga di awal aktivitas sebagai motor penggerak seluruh rangkaian penyelidikan kelompok. Pendekatan instruksionalnya juga mengandalkan prinsip kerja kolaboratif, yang membuka ruang terjadinya interaksi sosial dan tutor sebaya (peer tutoring) ketika siswa saling berdiskusi menyelesaikan perhitungan komputasi tabel hingga penarikan kesimpulan makna.</p></div>
+          <div class="analysis-item b"><h4>Kaitan dengan Mata Kuliah</h4><p>Rancangan lembar kerja ini menunjukkan keterkaitan yang sangat erat dengan prinsip-prinsip dalam mata kuliah Pembelajaran Mendalam dan Asesmen Dasar serta Pemahaman tentang Peserta Didik dalam Pembelajaran. Prinsip Pembelajaran Mendalam (Deep Learning) terwujud nyata ketika siswa dituntut melakukan analisis tingkat tinggi untuk memaknai arti angka koefisien bagi kehidupan nyata, bukan sekadar menjadi kalkulator berjalan. Sementara itu, fungsi LKPD ini bertindak sebagai instrumen asesmen formatif proses yang akurat, dengan pemilihan stimulus masalah berupa dilema penggunaan smartphone yang sangat lekat dengan karakteristik, minat, serta isu gaya hidup peserta didik generasi z saat ini.</p></div>
+        </div>
+        <div class="pdf-block">
+          <iframe src="https://drive.google.com/file/d/1idTi_Hz1wT1LKtxQL0bE8KrDCkQ-C1uf/preview" title="Rancangan LKPD Siklus 3" loading="lazy"></iframe>
+        </div>
+        <div class="pdf-actions">
+          <a class="pdf-button" href="https://drive.google.com/file/d/1idTi_Hz1wT1LKtxQL0bE8KrDCkQ-C1uf/view?usp=drive_link" target="_blank" rel="noopener">Buka di Google Drive</a>
+          <a class="pdf-button secondary" href="https://drive.google.com/file/d/1idTi_Hz1wT1LKtxQL0bE8KrDCkQ-C1uf/preview" target="_blank" rel="noopener">Drive Preview</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="artefak-panel" id="panel-s3-media">
+    <div class="artefak-card">
+      <div class="artefak-card-header">
+        <div class="artefak-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        </div>
+        <div>
+          <h3>Media Pembelajaran - Siklus 3</h3>
+          <p>Siklus 3 · Matematika</p>
+        </div>
+      </div>
+      <div class="artefak-card-body">
+        <div class="analysis-grid">
+          <div class="analysis-item"><h4>Konteks Artefak</h4><p>Media pembelajaran (PPT) yang saya kembangkan untuk Siklus 3 ini merupakan instrumen presentasi visual untuk memandu pembelajaran Matematika Fase F (Kelas XI) di SMA Negeri 4 Kendari pada Tahun Pelajaran 2025/2026, yang berfokus pada Bab 4.3 Statistika Regresi dengan topik Analisis Korelasi. Konten di dalam media ini mencakup tiga submateri utama yang terintegrasi, yaitu arah dan kekuatan hubungan, Koefisien Korelasi Pearson, serta Koefisien Determinasi untuk alokasi waktu 1 pertemuan atau 2 JP (90 menit) menggunakan model Problem Based Learning (PBL). Alur slide dirancang secara sitematis mulai dari reviu materi prasyarat pertemuan lalu, penyampaian tujuan pembelajaran, sesi mini teaching konseptual, orientasi masalah kontekstual bivariat, hingga evaluasi berupa 5 soal latihan mandiri pilihan ganda dan refleksi penutup.</p></div>
+          <div class="analysis-item b"><h4>Tujuan Pembuatan</h4><p>Saya merancang media pembelajaran (PPT) ini dengan tujuan utama menyediakan jangkar visual yang representatif untuk memfasilitasi ketercapaian dua tujuan pembelajaran, yaitu memampukan peserta didik menganalisis arah dan kekuatan hubungan antarvariabel melalui pengamatan diagram pencar, serta melatih mereka menginterpretasikan makna korelasi tersebut secara kontekstual dalam kehidupan nyata. Melalui visualisasi slide ini, saya ingin membimbing siswa agar dapat membedakan secara logis antara keeratan hubungan (r) dengan persentase kontribusi pengaruh (r^2). Pengangkatan masalah riil mengenai hubungan lama penggunaan smartphone per hari dengan jumlah langkah kaki harian sengaja saya pilih agar siswa dapat merasakan langsung kegunaan ilmu statistika dalam mengkritisi pola hidup dan kesehatan mereka di era digital.</p></div>
+          <div class="analysis-item b"><h4>Kelebihan</h4><p>Kelebihan utama dari media pembelajaran (PPT) pada siklus terakhir ini terletak pada penyajian gradasi kekuatan korelasi yang sangat terstruktur, di mana saya menampilkan tabel klasifikasi nilai |r| dari kategori sangat lemah hingga sangat kuat yang dipadukan secara harmonis dengan visualisasi sebaran titik diagram pencarnya. Pendekatan ini terbukti sangat efektif memudahkan siswa melakukan abstraksi konsep secara mandiri saat berdiskusi kelompok. Selain itu, contoh pemaknaan koefisien determinasi dalam bentuk persentase dikemas dengan kalimat interpretasi yang sangat operasional, serta penyusunan 5 soal latihan mandiri pilihan ganda di akhir sesi menjadi inovasi yang sangat baik untuk menguji ketuntasan pemahaman konseptual siswa secara cepat dan interaktif.</p></div>
+          <div class="analysis-item"><h4>Kekurangan</h4><p>Namun, saya mengevaluasi adanya beberapa kekurangan pada media ini, salah satunya adalah visualisasi rumus Koefisien Korelasi Pearson yang ditampilkan terlalu masif dan padat pada fase mini teaching, yang mana hal tersebut berpotensi memicu kecemasan matematis (math anxiety) bagi peserta didik sebelum mereka mempraktikkannya. Selain itu, terdapat ketidaktelitian redaksional minor pada slide rangkuman di mana tertulis notasi rumus matematika r^2 = r^2 x 100% yang secara kaidah penulisan kurang tepat dan berisiko memicu kebingungan bagi siswa yang kritis. Struktur transisi pasca-pengisian tabel bantu juga dirasa terlalu instan pada slide, karena presentasi langsung melompat pada menu latihan mandiri tanpa menyediakan ruang khusus untuk mengulas balik hasil grafik regresi linear yang menjadi benang merah dari siklus-siklus sebelumnya.</p></div>
+        </div>
+        <div class="pdf-block">
+          <iframe src="https://drive.google.com/file/d/1HA-PckOQUc7Bnu9cVVbbD5pYmK8B8iKa/preview" title="Media Pembelajaran Siklus 3" loading="lazy"></iframe>
+        </div>
+        <div class="pdf-actions">
+          <a class="pdf-button" href="https://drive.google.com/file/d/1HA-PckOQUc7Bnu9cVVbbD5pYmK8B8iKa/view?usp=sharing" target="_blank" rel="noopener">Buka di Google Drive</a>
+          <a class="pdf-button secondary" href="https://drive.google.com/file/d/1HA-PckOQUc7Bnu9cVVbbD5pYmK8B8iKa/preview" target="_blank" rel="noopener">Drive Preview</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="artefak-panel" id="panel-s3-karya">
+    <div class="artefak-card">
+      <div class="artefak-card-header">
+        <div class="artefak-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+        </div>
+        <div>
+          <h3>Contoh Hasil Kerja Peserta Didik - Siklus 3</h3>
+          <p>Siklus 3 · Matematika</p>
+        </div>
+      </div>
+      <div class="artefak-card-body">
+        <div class="analysis-grid">
+          <div class="analysis-item"><h4>Kelebihan yang Tercermin</h4><p>Siswa Kelompok 7 menunjukkan pemahaman konseptual dan penalaran statistik yang sangat matang dalam menginterpretasikan nilai numerik ke dalam konteks riil kehidupan nyata. Mereka mampu menjabarkan dengan sangat tepat makna dari capaian koefisien korelasi r = -1 sebagai hubungan korelasi negatif sempurna, lengkap dengan penjelasan dua arah yang logis mengenai dampak durasi penggunaan smartphone terhadap kuantitas langkah kaki siswa. Selain itu, ketangkasan prosedur numerasi mereka dalam mengeksekusi rumus Pearson yang relatif kompleks patut diapresiasi; siswa sukses menyelesaikan pengisian tabel bantu komputasi hingga proses penyederhanaan bentuk akar pada penyebut dengan hasil akhir yang sepenuhnya akurat.</p></div>
+          <div class="analysis-item b"><h4>Area yang Perlu Ditingkatkan</h4><p>Area yang perlu ditingkatkan dari hasil kerja siswa (LKPD) ini terletak pada ketepatan esensi konseptual dalam memaknai Koefisien Determinasi serta kerapian dokumentasi proses hitung. Pada Bagian 3, siswa menginterpretasikan perolehan nilai 100% sebagai indikator "pengaruh yang sangat kuat", yang mengindikasikan bahwa mereka masih mencampuradukkan esensi koefisien determinasi dengan kriteria kekuatan pada koefisien korelasi. Saya perlu meluruskan miskonsepsi ini dengan menegaskan bahwa koefisien determinasi menyatakan seberapa besar persentase variasi dari variabel terikat yang dapat dijelaskan oleh variabel bebas (dalam kasus ini, berarti 100% variasi jumlah langkah kaki secara mutlak dapat dijelaskan oleh lama penggunaan smartphone melalui model linear). Di samping itu, bimbingan minor perlu diberikan agar siswa menghindari coretan yang tidak perlu serta menjaga konsistensi penulisan angka desimal pada langkah substitusi agar alur berpikir mereka tetap terlihat sitematis.</p></div>
+        </div>
+        <div class="pdf-block">
+          <iframe src="https://drive.google.com/file/d/1NEU7j53Ai9Ty_KjyIfe1T4iWtDKhwWXu/preview" title="Hasil Karya Siswa Siklus 3" loading="lazy"></iframe>
+        </div>
+        <div class="pdf-actions">
+          <a class="pdf-button" href="https://drive.google.com/file/d/1NEU7j53Ai9Ty_KjyIfe1T4iWtDKhwWXu/view?usp=sharing" target="_blank" rel="noopener">Buka di Google Drive</a>
+          <a class="pdf-button secondary" href="https://drive.google.com/file/d/1NEU7j53Ai9Ty_KjyIfe1T4iWtDKhwWXu/preview" target="_blank" rel="noopener">Drive Preview</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="artefak-panel" id="panel-s3-dokumentasi">
+    <div class="artefak-card">
+      <div class="artefak-card-header">
+        <div class="artefak-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        </div>
+        <div>
+          <h3>Dokumentasi Pembelajaran - Siklus 3</h3>
+          <p>Siklus 3 · Matematika</p>
+        </div>
+      </div>
+      <div class="artefak-card-body">
+        <div class="analysis-grid">
+          <div class="analysis-item"><h4>Deskripsi Dokumentasi</h4><p>Dokumentasi pembelajaran pada Siklus 3 memperlihatkan iklim kelas XI-H SMA Negeri 4 Kendari yang berjalan dengan sangat kondusif, tertib, dan menunjukkan kolaborasi kelompok yang matang. Pada rangkaian foto tersebut, tampak jelas antusiasme para peserta didik berseragam putih abu-abu yang aktif terlibat dalam diskusi kelompok, di mana beberapa siswa secara spontan berdiri dan mencondongkan badan untuk membantu mengarahkan jalannya perhitungan kalkulasi koefisien korelasi bersama rekan sejawatnya. Puncak aktivitas pembelajaran yang berpusat pada murid (student-centered) ini terdokumentasikan secara apik pada foto ketiga, di mana perwakilan kelompok tampil dengan penuh percaya diri di depan kelas untuk mempresentasikan hasil kerja mereka, lengkap dengan aksi salah satu siswi yang secara taktis menunjuk visualisasi tabel bantu pada layar proyektor saat memaparkan analisis hubungan antarvariabel kepada kelompok lain.</p></div>
+          <div class="analysis-item b"><h4>Refleksi</h4><p>Saya merefleksikan bahwa pelaksanaan pembelajaran pada siklus terakhir ini berjalan jauh lebih optimal, seimbang, dan menunjukkan peningkatan manajemen kelas yang signifikan dibandingkan siklus-siklus sebelumnya. Keberhasilan ini ditandai dengan tuntasnya seluruh urutan sintaks model Problem Based Learning (PBL) secara utuh, mulai dari orientasi masalah kontekstual pemakaian gawai, bimbingan kelompok, presentasi bersama, hingga tahap evaluasi di mana siswa terlihat sangat fokus saat menyelesaikan soal latihan mandiri pilihan ganda secara individu. Meskipun fase penutup dan tindak lanjut di akhir sesi masih berjalan agak singkat karena alokasi waktu yang mendekati jam pulang, pemanfaatan Google Form untuk pengisian exit ticket digital tetap berhasil dieksekusi dengan sangat baik guna memetakan pemahaman serta menyerap refleksi balik dari murid. Berdasarkan umpan balik dari Guru Pamong, saya berkomitmen untuk tetap mempertahankan ritme pembelajaran aktif ini seraya terus mengasah ketepatan pembagian waktu di setiap transisi agar penutupan kelas di masa depan dapat berlangsung secara lebih ideal.</p></div>
+        </div>
+        <div class="documentation-gallery">
+          <figure class="documentation-photo">
+            <a class="media-link" href="https://drive.google.com/file/d/1IwnXQniTGGUCHHmRR0Gsdmrk0GeCuGbp/view?usp=drive_link" target="_blank" rel="noopener">
+              <img src="https://drive.google.com/thumbnail?id=1IwnXQniTGGUCHHmRR0Gsdmrk0GeCuGbp&sz=s500" alt="Foto 1 dokumentasi siklus 3">
+            </a>
+            <figcaption>Foto 1 · Siklus 3</figcaption>
+          </figure>
+          <figure class="documentation-photo">
+            <a class="media-link" href="https://drive.google.com/file/d/1RG7hwHg8_-l02mx2BEmx4b_lrvfuQXrp/view?usp=drive_link" target="_blank" rel="noopener">
+              <img src="https://drive.google.com/thumbnail?id=1RG7hwHg8_-l02mx2BEmx4b_lrvfuQXrp&sz=s500" alt="Foto 2 dokumentasi siklus 3">
+            </a>
+            <figcaption>Foto 2 · Siklus 3</figcaption>
+          </figure>
+          <figure class="documentation-photo">
+            <a class="media-link" href="https://drive.google.com/file/d/1YA8kkhSANfQyA_cowrzohqRkCf_ybPZp/view?usp=drive_link" target="_blank" rel="noopener">
+              <img src="https://drive.google.com/thumbnail?id=1YA8kkhSANfQyA_cowrzohqRkCf_ybPZp&sz=s500" alt="Foto 3 dokumentasi siklus 3">
+            </a>
+            <figcaption>Foto 3 · Siklus 3</figcaption>
+          </figure>
+        </div>      
+      </div>
+    </div>
+  </div>
+
+
+  <div class="artefak-panel" id="panel-s1-penilaian-ppl">
+    <div class="artefak-card">
+      <div class="artefak-card-header">
+        <div class="artefak-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+        </div>
+        <div>
+          <h3>Penilaian PPL Terbimbing - Siklus 1</h3>
+          <p>Siklus 1 · GP &amp; DPL</p>
+        </div>
+      </div>
+      <div class="artefak-card-body">
+        <div class="analysis-grid">
+          <div class="analysis-item">
+            <h4>Latar Penilaian</h4>
+            <p>Latar belakang penilaian ini didasarkan pada instrumen evaluasi perangkat dan praktik pembelajaran terbimbing Siklus 1 yang dinilai langsung oleh Guru Pamong, Dra. Mikarna Haryani, M.Pd., pada tanggal 30 April 2026. Penilaian komprehensif ini mencakup dua dimensi utama, yaitu penyusunan perangkat pembelajaran yang memperoleh nilai 80, serta pelaksanaan praktik mengajar di kelas yang mendapatkan nilai 75. Lembar penilaian ini merekam pencapaian saya dalam merancang skenario pembelajaran aktif yang mendorong kolaborasi murid, sekaligus memetakan kendala riil di lapangan, khususnya terkait efisiensi pengorganisasian waktu serta penyelarasan kedalaman materi dengan tingkat kemampuan awal peserta didik.</p>
+          </div>
+          <div class="analysis-item b">
+            <h4>Manfaat Reflektif</h4>
+            <p>Secara reflektif, akumulasi umpan balik dan skor dari Guru Pamong ini memberikan manfaat yang sangat besar sebagai landasan transformasi dan perbaikan kualitas mengajar saya pada siklus berikutnya. Hasil evaluasi ini menyadarkan saya akan pentingnya memperketat manajemen waktu di setiap alur aktivitas kelas serta menyusun transisi pembelajaran yang lebih berkesinambungan agar seluruh sintaks dapat terlaksana secara utuh. Selain itu, penilaian ini memacu motivasi saya untuk lebih jeli dalam memfungsikan hasil observasi karakteristik peserta didik, sehingga sumber belajar, media, dan penjelasan konsep yang saya sajikan ke depan dapat benar-benar adaptif dan sesuai dengan level kemampuan murid di kelas.</p>
+          </div>
+        </div>
+        <div class="lampiran-cycle-grid">
+
+            <div class="lampiran-cycle-card">
+              <div class="lampiran-cycle-header">
+                <h4>Lampiran 7</h4>
+                <span class="lampiran-cycle-badge">Siklus 1</span>
+              </div>
+              <div class="lampiran-cycle-body">
+                <p>Dokumen penilaian penyusunan perangkat pembelajaran pada Siklus 1.</p>
+                <div class="pdf-block">
+                  <iframe src="https://drive.google.com/file/d/1w_72isgvjKw-AcoYqF938jV8w3FwAi1Q/preview" title="Lampiran 7 - Siklus 1" loading="lazy"></iframe>
+                </div>
+                <div class="pdf-actions">
+                  <a class="pdf-button" href="https://drive.google.com/file/d/1w_72isgvjKw-AcoYqF938jV8w3FwAi1Q/view?usp=sharing" target="_blank" rel="noopener">Buka di Google Drive</a>
+                  <a class="pdf-button secondary" href="https://drive.google.com/file/d/1w_72isgvjKw-AcoYqF938jV8w3FwAi1Q/preview" target="_blank" rel="noopener">Drive Preview</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="lampiran-cycle-card">
+              <div class="lampiran-cycle-header">
+                <h4>Lampiran 8</h4>
+                <span class="lampiran-cycle-badge">Siklus 1</span>
+              </div>
+              <div class="lampiran-cycle-body">
+                <p>Dokumen penilaian praktik mengajar pada Siklus 1.</p>
+                <div class="pdf-block">
+                  <iframe src="https://drive.google.com/file/d/1kZ0PTQIHqV8wHcwBN-accZPX3mQQ6tlw/preview" title="Lampiran 8 - Siklus 1" loading="lazy"></iframe>
+                </div>
+                <div class="pdf-actions">
+                  <a class="pdf-button" href="https://drive.google.com/file/d/1kZ0PTQIHqV8wHcwBN-accZPX3mQQ6tlw/view?usp=sharing" target="_blank" rel="noopener">Buka di Google Drive</a>
+                  <a class="pdf-button secondary" href="https://drive.google.com/file/d/1kZ0PTQIHqV8wHcwBN-accZPX3mQQ6tlw/preview" target="_blank" rel="noopener">Drive Preview</a>
+                </div>
+              </div>
+            </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="artefak-panel" id="panel-s2-penilaian-ppl">
+    <div class="artefak-card">
+      <div class="artefak-card-header">
+        <div class="artefak-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+        </div>
+        <div>
+          <h3>Penilaian PPL Terbimbing - Siklus 2</h3>
+          <p>Siklus 2 · GP &amp; DPL</p>
+        </div>
+      </div>
+      <div class="artefak-card-body">
+        <div class="analysis-grid">
+          <div class="analysis-item">
+            <h4>Latar Penilaian</h4>
+            <p>BLatar belakang penilaian ini didasarkan pada instrumen evaluasi perangkat dan praktik pembelajaran terbimbing Siklus 2 yang dinilai secara objektif oleh Guru Pamong, Dra. Mikarna Haryani, M.Pd., pada tanggal 11 Mei 2026. Hasil penilaian ini memuat peninjauan pada dua domain utama, yaitu aspek penyusunan rancangan pembelajaran yang berhasil memperoleh nilai 82,5 serta performa pelaksanaan praktik mengajar di kelas dengan capaian nilai 80. Dokumentasi kuantitatif ini merekam kemajuan kompetensi pedagogik saya dalam merancang serta mengeksekusi pembelajaran berbasis masalah yang aktif, sekaligus memetakan beberapa detail instruksional pada fase penutup kelas yang masih memerlukan penguatan.</p>
+          </div>
+          <div class="analysis-item b">
+            <h4>Manfaat Reflektif</h4>
+            <p>Secara reflektif, akumulasi skor dan indikator capaian dari Guru Pamong ini memberikan manfaat besar sebagai kompas evaluasi dalam mengukur efektivitas transisi serta pengelolaan waktu mengajar saya. Meskipun penerapan metode kolaboratif dan respon terhadap dinamika pertanyaan murid sudah berada pada kategori sangat baik, penilaian ini menyadarkan saya untuk lebih jeli lagi dalam membimbing peserta didik menarik kesimpulan akhir materi secara mandiri di akhir sesi. Evaluasi ini menjadi landasan strategis bagi saya untuk terus menyempurnakan variasi media di setiap alur kegiatan demi menghadirkan kualitas pembelajaran matematika yang semakin utuh, seimbang, dan terstruktur.</p>
+          </div>
+        </div>
+        <div class="lampiran-cycle-grid">
+
+            <div class="lampiran-cycle-card">
+              <div class="lampiran-cycle-header">
+                <h4>Lampiran 7</h4>
+                <span class="lampiran-cycle-badge">Siklus 2</span>
+              </div>
+              <div class="lampiran-cycle-body">
+                <p>Dokumen penilaian penyusunan perangkat pembelajaran pada Siklus 2.</p>
+                <div class="pdf-block">
+                  <iframe src="https://drive.google.com/file/d/1v-KQ6NBxUvYeE3oEFYQT4O2VKCXvoyIH/preview" title="Lampiran 7 - Siklus 2" loading="lazy"></iframe>
+                </div>
+                <div class="pdf-actions">
+                  <a class="pdf-button" href="https://drive.google.com/file/d/1v-KQ6NBxUvYeE3oEFYQT4O2VKCXvoyIH/view?usp=sharing" target="_blank" rel="noopener">Buka di Google Drive</a>
+                  <a class="pdf-button secondary" href="https://drive.google.com/file/d/1v-KQ6NBxUvYeE3oEFYQT4O2VKCXvoyIH/preview" target="_blank" rel="noopener">Drive Preview</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="lampiran-cycle-card">
+              <div class="lampiran-cycle-header">
+                <h4>Lampiran 8</h4>
+                <span class="lampiran-cycle-badge">Siklus 2</span>
+              </div>
+              <div class="lampiran-cycle-body">
+                <p>Dokumen penilaian praktik mengajar pada Siklus 2.</p>
+                <div class="pdf-block">
+                  <iframe src="https://drive.google.com/file/d/1wV_asAwuWoqlmSzZjaNcnYBMXmBcE0pM/preview" title="Lampiran 8 - Siklus 2" loading="lazy"></iframe>
+                </div>
+                <div class="pdf-actions">
+                  <a class="pdf-button" href="https://drive.google.com/file/d/1wV_asAwuWoqlmSzZjaNcnYBMXmBcE0pM/view?usp=sharing" target="_blank" rel="noopener">Buka di Google Drive</a>
+                  <a class="pdf-button secondary" href="https://drive.google.com/file/d/1wV_asAwuWoqlmSzZjaNcnYBMXmBcE0pM/preview" target="_blank" rel="noopener">Drive Preview</a>
+                </div>
+              </div>
+            </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="artefak-panel" id="panel-s3-penilaian-ppl">
+    <div class="artefak-card">
+      <div class="artefak-card-header">
+        <div class="artefak-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+        </div>
+        <div>
+          <h3>Penilaian PPL Terbimbing - Siklus 3</h3>
+          <p>Siklus 3 · GP &amp; DPL</p>
+        </div>
+      </div>
+      <div class="artefak-card-body">
+        <div class="analysis-grid">
+          <div class="analysis-item">
+            <h4>Latar Penilaian</h4>
+            <p>Latar belakang penilaian ini didasarkan pada instrumen evaluasi perangkat dan praktik pembelajaran terbimbing Siklus 3 yang dinilai secara komprehensif oleh Guru Pamong, Dra. Mikarna Haryani, M.Pd., pada tanggal 25 Mei 2026. Hasil penilaian pada fase ini menunjukkan lompatan kompetensi yang sangat optimal, di mana aspek penyusunan rancangan perangkat pembelajaran berhasil mencapai nilai 91,25 dan performa eksekusi praktik mengajar di kelas memperoleh nilai 90. Dokumentasi kuantitatif ini merekam pencapaian tertinggi dari kematangan pedagogik saya dalam merancang skenario Problem-Based Learning yang terstruktur, ketepatan penyusunan instrumen asesmen yang dilengkapi rubrik penilaian yang merinci, serta keberhasilan membangun iklim kelas yang interaktif dan responsif terhadap kebutuhan belajar peserta didik.</p>
+          </div>
+          <div class="analysis-item b">
+            <h4>Manfaat Reflektif</h4>
+            <p>Secara reflektif, lonjakan capaian dan umpan balik dari Guru Pamong ini memberikan manfaat evaluatif yang luar biasa dalam memvalidasi efektivitas perbaikan kualitas mengajar yang telah saya lakukan secara konsisten dari siklus ke siklus. Tingginya skor pada aspek pelibatan partisipasi aktif murid, ketepatan penyajian materi sesuai level kemampuan kelas, serta penguasaan media berbasis teknologi membuktikan bahwa strategi pengajaran saya telah berdampak nyata pada kedekatan serta pemahaman siswa. Di sisi lain, evaluasi ini memberikan catatan minor yang berharga bagi saya untuk tetap mengasah kreativitas dalam memvariasikan transisi penggunaan media pembelajaran serta lebih tajam lagi dalam memandu peserta didik menarik kesimpulan akhir secara mandiri di setiap penutupan sesi.</p>
+          </div>
+        </div>
+        <div class="lampiran-cycle-grid">
+
+            <div class="lampiran-cycle-card">
+              <div class="lampiran-cycle-header">
+                <h4>Lampiran 7</h4>
+                <span class="lampiran-cycle-badge">Siklus 3</span>
+              </div>
+              <div class="lampiran-cycle-body">
+                <p>Dokumen penilaian penyusunan perangkat pembelajaran pada Siklus 3.</p>
+                <div class="pdf-block">
+                  <iframe src="https://drive.google.com/file/d/1s0EmyOaswv9p6zbip3nkP_JBgCMD0IIA/preview" title="Lampiran 7 - Siklus 3" loading="lazy"></iframe>
+                </div>
+                <div class="pdf-actions">
+                  <a class="pdf-button" href="https://drive.google.com/file/d/1s0EmyOaswv9p6zbip3nkP_JBgCMD0IIA/view?usp=sharing" target="_blank" rel="noopener">Buka di Google Drive</a>
+                  <a class="pdf-button secondary" href="https://drive.google.com/file/d/1s0EmyOaswv9p6zbip3nkP_JBgCMD0IIA/preview" target="_blank" rel="noopener">Drive Preview</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="lampiran-cycle-card">
+              <div class="lampiran-cycle-header">
+                <h4>Lampiran 8</h4>
+                <span class="lampiran-cycle-badge">Siklus 3</span>
+              </div>
+              <div class="lampiran-cycle-body">
+                <p>Dokumen penilaian praktik mengajar pada Siklus 3.</p>
+                <div class="pdf-block">
+                  <iframe src="https://drive.google.com/file/d/1_a-t3-f4yGOE6trvqSwX133IZ5zOexhe/preview" title="Lampiran 8 - Siklus 3" loading="lazy"></iframe>
+                </div>
+                <div class="pdf-actions">
+                  <a class="pdf-button" href="https://drive.google.com/file/d/1_a-t3-f4yGOE6trvqSwX133IZ5zOexhe/view?usp=sharing" target="_blank" rel="noopener">Buka di Google Drive</a>
+                  <a class="pdf-button secondary" href="https://drive.google.com/file/d/1_a-t3-f4yGOE6trvqSwX133IZ5zOexhe/preview" target="_blank" rel="noopener">Drive Preview</a>
+                </div>
+              </div>
+            </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+
+<section id="model-guru">
+  <div class="section-label">Cita-Cita Profesional</div>
+  <h2 class="section-title">Model Guru<br>yang Saya Tuju</h2>
+  <p class="section-lead">
+    Bagian ini merupakan refleksi mendalam tentang sosok guru yang ingin saya wujudkan, bukan sekadar impian abstrak, melainkan cita-cita yang terukur, terencana, dan terus diupayakan setiap harinya.
+  </p>
+
+  <div class="model-guru-layout">
+    <div>
+      <div class="misi-box">
+        <h3>Misi Pribadi Sebagai Calon Guru</h3>
+        <p>
+          Misi saya sebagai guru adalah menciptakan pembelajaran yang bermakna, menuntun setiap peserta didik menemukan potensinya, serta membekali mereka dengan karakter, kemandirian, dan kemampuan berpikir kritis untuk menghadapi tantangan masa depan.      </div>
+
+      <div style="margin-top:2rem;">
+        <h3 style="font-family:'Playfair Display',serif; font-size:1.15rem; margin-bottom:1rem; color:var(--ink);">Kompetensi yang Ingin Dibangun</h3>
+        <ul class="kompetensi-list">
+          <li>
+            <span class="k-icon">P</span>
+            <div><strong>Pedagogi yang Responsif:</strong> Mampu merancang dan melaksanakan pembelajaran yang adaptif terhadap kebutuhan, minat, dan latar belakang peserta didik yang beragam.</div>
+          </li>
+          <li>
+            <span class="k-icon">K</span>
+            <div><strong>Konten yang Mendalam:</strong> Menguasai materi bidang studi secara komprehensif, mampu mengaitkannya dengan konteks kehidupan nyata, dan terus memperbarui pengetahuan seiring perkembangan ilmu.</div>
+          </li>
+          <li>
+            <span class="k-icon">T</span>
+            <div><strong>Teknologi Terintegrasi:</strong> Memanfaatkan teknologi secara bijak dan bermakna untuk memperkaya pengalaman belajar peserta didik, bukan sekadar sebagai penghias pembelajaran.</div>
+          </li>
+          <li>
+            <span class="k-icon">R</span>
+            <div><strong>Reflektif &amp; Peneliti:</strong> Mengembangkan kebiasaan refleksi berbasis data, mampu menganalisis praktik sendiri secara kritis, dan menjadikan penelitian tindakan kelas sebagai instrumen perbaikan berkelanjutan.</div>
+          </li>
+          <li>
+            <span class="k-icon">K</span>
+            <div><strong>Kolaboratif &amp; Kolegial:</strong> Membangun relasi profesional yang saling menguatkan dengan sesama pendidik, orang tua, dan komunitas, demi terciptanya ekosistem belajar yang inklusif dan suportif.</div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div>
+      <div style="background:var(--warm-white); border:1px solid var(--border); border-radius:6px; padding:1.75rem; margin-bottom:1.5rem;">
+        <h3 style="font-family:'Playfair Display',serif; font-size:1.1rem; margin-bottom:1rem; color:var(--ink);">Karakter Guru yang Ingin Dikembangkan</h3>
+        <p style="font-size:0.9rem; color:var(--ink-soft); line-height:1.85; margin-bottom:1rem;">
+          Saya ingin menjadi guru yang dikenal bukan hanya karena penguasaan ilmunya, tetapi juga karena integritas, empati, dan komitmennya dalam mendampingi peserta didik untuk bertumbuh. Karakter yang ingin saya kembangkan meliputi kepedulian yang tulus terhadap setiap peserta didik, keteguhan dalam memegang nilai dan prinsip pendidikan, kemampuan beradaptasi dengan kebutuhan belajar yang beragam, serta kerendahan hati untuk terus belajar dan memperbaiki diri.        </p>
+        <p style="font-size:0.9rem; color:var(--ink-soft); line-height:1.85;">
+          Guru yang saya cita-citakan adalah guru yang hadir secara utuh bagi peserta didiknya, tidak hanya untuk menyampaikan materi, tetapi juga untuk mendengarkan, membimbing, dan menuntun mereka menemukan potensi terbaik dalam dirinya. Saya ingin menciptakan lingkungan belajar yang menghargai setiap perbedaan dan mendorong peserta didik untuk berpikir kritis, mandiri, serta berkembang menjadi pribadi yang berkarakter dan bertanggung jawab.        </p>
+      </div>
+
+      <div style="background:var(--teal-pale); border:1px solid rgba(45,107,107,0.15); border-radius:6px; padding:1.75rem;">
+        <h3 style="font-family:'Playfair Display',serif; font-size:1.1rem; margin-bottom:1rem; color:var(--teal);">Sikap Profesional yang Diharapkan</h3>
+        <p style="font-size:0.9rem; color:var(--ink-soft); line-height:1.85;">
+          Sebagai seorang profesional, saya berkomitmen untuk menjalankan tugas dan tanggung jawab sebagai guru dengan integritas, disiplin, dan penuh tanggung jawab. Saya akan menghormati etika profesi keguruan dalam setiap aspek pekerjaan, menyelesaikan kewajiban administratif dengan tertib, serta berpartisipasi aktif dalam komunitas belajar profesional seperti KKG dan MGMP untuk terus mengembangkan kompetensi diri. Saya juga berkomitmen untuk terbuka terhadap umpan balik dan kritik yang konstruktif, menjadikannya sebagai sarana refleksi dan perbaikan berkelanjutan. Selain itu, saya akan senantiasa menjaga citra positif profesi guru di hadapan masyarakat serta terus belajar dan beradaptasi dengan perkembangan zaman agar dapat memberikan layanan pendidikan yang terbaik bagi peserta didik.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:3rem;">
+    <h3 style="font-family:'Playfair Display',serif; font-size:1.3rem; margin-bottom:1.25rem; color:var(--ink);">Langkah Nyata Menuju Guru Profesional</h3>
+    <div class="langkah-grid">
+      <div class="langkah-item">
+        <span class="langkah-num">1</span>
+        <h4>Belajar Berkelanjutan</h4>
+        <p>Mengikuti pelatihan, seminar, dan membaca literatur pendidikan terkini secara rutin untuk memperluas wawasan dan meningkatkan kompetensi profesional.</p>
+      </div>
+      <div class="langkah-item">
+        <span class="langkah-num">2</span>
+        <h4>Refleksi Terstruktur</h4>
+        <p>Melakukan refleksi setelah setiap pembelajaran melalui jurnal reflektif, umpan balik peserta didik, dan evaluasi praktik mengajar sebagai dasar perbaikan berkelanjutan.</p>
+      </div>
+      <div class="langkah-item">
+        <span class="langkah-num">3</span>
+        <h4>Pengembangan Praktik Mengajar</h4>
+        <p>Menggunakan hasil refleksi, asesmen, dan pengalaman di kelas untuk menyempurnakan strategi pembelajaran agar semakin sesuai dengan kebutuhan peserta didik.</p>
+      </div>
+      <div class="langkah-item">
+        <span class="langkah-num">4</span>
+        <h4>Komunitas Profesional</h4>
+        <p>Aktif dalam MGMP, KKG, dan komunitas pendidik untuk berbagi pengalaman, berdiskusi, serta belajar bersama rekan sejawat.</p>
+      </div>
+      <div class="langkah-item">
+        <span class="langkah-num">5</span>
+        <h4>Dokumentasi Pertumbuhan</h4>
+        <p>Mendokumentasikan pengalaman, pencapaian, dan hasil refleksi sebagai sarana untuk memantau perkembangan diri dan merencanakan langkah pengembangan berikutnya.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<div id="refleksi" class="section-full" style="background:var(--ink); max-width:100%;">
+  <div class="section-inner" style="color:var(--cream);">
+    <div class="section-label" style="color:var(--gold);">Evaluasi Diri</div>
+    <h2 class="section-title" style="color:var(--cream); margin-bottom:1rem;">Refleksi Akhir<br>PPL Terbimbing</h2>
+    <p class="section-lead" style="color:rgba(249,245,239,0.7);">
+      Refleksi akhir ini merupakan upaya saya untuk melihat secara jujur dan menyeluruh perjalanan PPL Terbimbing tentang apa yang telah berhasil, apa yang masih perlu diperjuangkan, dan ke mana arah langkah saya selanjutnya.
+    </p>
+
+    <div class="refleksi-grid">
+      <div class="refleksi-card">
+        <h3>Kekuatan yang Ditemukan</h3>
+        <ul>
+          <li>Kemampuan membangun hubungan yang hangat dengan peserta didik sehingga suasana kelas menjadi lebih nyaman, aktif, dan kondusif.</li>
+          <li>Konsistensi dalam menyusun perangkat pembelajaran yang lebih terarah, terutama pada siklus 2 dan 3 ketika alur kegiatan inti dapat terlaksana dengan lebih baik.</li>
+          <li>Kepekaan terhadap respon dan kebutuhan belajar peserta didik, sehingga mampu menyesuaikan penjelasan, memberi petunjuk, dan membimbing murid saat mereka mengalami kesulitan.</li>
+          <li>Kemampuan memanfaatkan model Problem Based Learning secara semakin baik, terlihat dari meningkatnya keterlibatan murid dalam diskusi, presentasi, dan penyelesaian LKPD pada siklus 2 dan 3.</li>
+        </ul>
+      </div>
+
+      <div class="refleksi-card">
+        <h3>Kelemahan yang Perlu Diatasi</h3>
+        <ul>
+          <li>Manajemen waktu dalam pembelajaran masih perlu diperkuat agar seluruh tahap, terutama penutup, refleksi, dan tindak lanjut, dapat terlaksana secara lebih seimbang.</li>
+          <li>Penyusunan aktivitas dan pertanyaan pada LKPD masih perlu dibuat lebih efisien agar fokus pada inti konsep tanpa terlalu membebani waktu pengerjaan.</li>
+          <li>Integrasi media dan teknologi pembelajaran belum sepenuhnya optimal karena masih perlu lebih disesuaikan dengan tujuan dan alur pembelajaran.</li>
+          <li>Perlu meningkatkan ketepatan dalam mengelola transisi antar kegiatan agar pembelajaran tetap berjalan lancar meskipun waktu terbatas.</li>
+        </ul>
+      </div>
+
+      <div class="refleksi-card">
+        <h3>Rencana Tindak Lanjut</h3>
+        <ul>
+          <li>Menyusun alokasi waktu pembelajaran dengan lebih realistis dan rinci untuk setiap tahap kegiatan, terutama pada bagian inti dan penutup.</li>
+          <li>Memperbaiki LKPD agar lebih singkat, fokus, dan benar-benar mengarah pada konsep utama yang ingin dicapai.</li>
+          <li>Terus mempertahankan dan menyempurnakan model Problem Based Learning karena terbukti cukup efektif melibatkan peserta didik dalam pembelajaran.</li>
+          <li>Melanjutkan kebiasaan refleksi tertulis setelah setiap pembelajaran, termasuk mencatat masukan dari Guru Pamong dan DPL sebagai dasar perbaikan siklus berikutnya.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div style="background:rgba(176,141,87,0.1); border:1px solid rgba(176,141,87,0.2); border-radius:6px; padding:2rem; margin-top:2.5rem;">
+      <h3 style="font-family:'Playfair Display',serif; font-size:1.1rem; color:var(--gold-light); margin-bottom:1rem;">Narasi Refleksi Mendalam</h3>
+      <p style="font-size:0.9rem; color:rgba(249,245,239,0.8); line-height:1.9; margin-bottom:1rem;">
+        PPL Terbimbing benar-benar menjadi pengalaman yang mengubah cara saya memaknai profesi guru, karena dari siklus 1 hingga siklus 3 saya belajar bahwa mengajar bukan hanya soal menyusun langkah pembelajaran yang ideal, tetapi juga tentang menyesuaikan diri dengan situasi kelas yang nyata, termasuk ketika waktu terasa sempit dan alur pembelajaran tidak selalu berjalan seperti yang dibayangkan.
+      </p>
+      <p style="font-size:0.9rem; color:rgba(249,245,239,0.8); line-height:1.9; margin-bottom:1rem;">
+        Momen yang paling berkesan bagi saya adalah ketika murid terlihat sangat antusias saat kuis Kahoot pada siklus 1, lalu perlahan menjadi lebih aktif berdiskusi dan berani bertanya dalam pembelajaran berbasis LKPD pada siklus 2 dan 3; dari situ saya merasakan bahwa pembelajaran yang dekat dengan murid memang mampu membangun keterlibatan mereka dengan lebih baik. Di saat yang sama, saya juga banyak belajar dari kendala yang berulang, terutama manajemen waktu, karena di siklus 1 beberapa kegiatan belum terlaksana, di siklus 2 bagian akhir pembelajaran masih terpotong, dan baru di siklus 3 alurnya bisa berjalan sampai akhir meskipun penutup masih singkat.
+      </p>
+      <p style="font-size:0.9rem; color:rgba(249,245,239,0.8); line-height:1.9;">
+        Umpan balik dari Guru Pamong dan DPL membuat saya semakin sadar bahwa guru yang baik bukanlah guru yang tidak pernah keliru, melainkan guru yang mau menerima masukan, memperbaiki diri, dan terus menyempurnakan pembelajaran agar lebih berpihak pada kebutuhan peserta didik. Pengalaman ini akhirnya mengubah pandangan saya bahwa profesi guru adalah proses belajar yang panjang dan mendalam: hadir dengan ilmu, tetapi juga dengan ketulusan, fleksibilitas, dan kemauan untuk terus tumbuh bersama peserta didik.
+      </p>
+    </div>
+  </div>
+</div>
+
+
+<section id="filosofi">
+  <div class="section-label">Keyakinan Dasar</div>
+  <h2 class="section-title">Filosofi<br>Mengajar Saya</h2>
+  <p class="section-lead">
+    Filosofi mengajar adalah fondasi tak terlihat yang menopang setiap keputusan pedagogis yang saya ambil di kelas. Ia lahir dari perpaduan antara nilai-nilai yang saya yakini, pengalaman yang telah saya jalani, dan visi tentang pendidikan yang saya impi-impikan.
+  </p>
+
+  <div class="filosofi-hero">
+    <h3>“Saya percaya bahwa menjadi guru bukan hanya tentang menyampaikan pengetahuan, melainkan tentang menuntun peserta didik untuk mengenali potensinya, tumbuh dengan percaya diri, dan belajar menjadi pribadi yang berkarakter serta bertanggung jawab.”</h3>
+    <p>— Filosofi Mengajar, Muhammad Farhan Said</p>
+  </div>
+
+  <div class="filosofi-pillars">
+    <div class="pillar" data-num="1">
+      <h3>Peserta Didik Memiliki Potensi yang Perlu Dituntun</h3>
+      <p>Saya percaya bahwa setiap peserta didik datang dengan kemampuan, pengalaman, dan cara belajar yang berbeda. Karena itu, tugas saya bukan memaksa mereka menjadi sama, melainkan membantu mereka mengenali potensi dirinya dan berkembang sesuai keunikan masing-masing.</p>
+    </div>
+    <div class="pillar" data-num="2">
+      <h3>Guru Harus Terus Belajar dan Bertumbuh</h3>
+      <p>Saya memandang guru sebagai pembelajar sepanjang hayat. Setiap pengalaman mengajar, umpan balik, dan tantangan di kelas adalah kesempatan untuk memperbaiki diri agar saya tetap relevan, reflektif, dan semakin matang dalam menjalankan profesi.</p>
+    </div>
+    <div class="pillar" data-num="3">
+      <h3>Pembelajaran Harus Bermakna dan Memanusiakan</h3>
+      <p>Saya meyakini bahwa pendidikan bukan hanya tentang menyampaikan materi, tetapi tentang menghadirkan ruang belajar yang aman, hangat, dan menghargai peserta didik sebagai manusia. Melalui pembelajaran yang bermakna, saya ingin membantu mereka berpikir kritis, mandiri, dan tumbuh menjadi pribadi yang berkarakter.</p>
+    </div>
+  </div>
+</section>
+
+
+
+<section id="galeri-pplt">
+  <div class="section-label">Dokumentasi Lapangan</div>
+  <h2 class="section-title">Galeri PPL Terbimbing</h2>
+  <p class="section-lead">
+    Perjalanan menjadi guru tidak hanya dibangun melalui pembelajaran di kelas, tetapi juga melalui setiap pengalaman, interaksi, dan refleksi yang terjadi di sepanjang proses. Dokumentasi berikut merekam sebagian dari perjalanan tersebut, momen-momen sederhana yang memperkaya pemahaman saya tentang pendidikan, kolaborasi, dan makna menjadi seorang pendidik.
+  </p>
+
+  <div class="pplt-gallery-shell">
+    <div class="pplt-main-view">
+      <a id="ppltMainLink" href="https://drive.google.com/file/d/1iWIaAJsfgA98dyCIrLPu_Eiwh3Bxmmzg/view?usp=drive_link" target="_blank" rel="noopener" aria-label="Buka foto PPL Terbimbing yang sedang dipilih">
+        <img id="ppltMainImg" src="https://drive.google.com/thumbnail?id=1iWIaAJsfgA98dyCIrLPu_Eiwh3Bxmmzg&sz=w1600" alt="Galeri PPL Terbimbing">
+      </a>
+    </div>
+
+    <div class="pplt-main-meta">
+      <h3 class="pplt-main-title" id="ppltMainTitle">Foto 1</h3>
+      <div class="pplt-main-caption" id="ppltMainCaption">Klik thumbnail untuk mengganti foto</div>
+    </div>
+
+    <div class="pplt-thumb-grid" id="ppltThumbGrid">
+      <button class="pplt-thumb active" type="button"
+        data-title="Foto Bersama Guru Pamong"
+        data-alt="Galeri PPL Terbimbing"
+        data-full="https://drive.google.com/file/d/1iWIaAJsfgA98dyCIrLPu_Eiwh3Bxmmzg/view?usp=drive_link"
+        data-thumb="https://drive.google.com/thumbnail?id=1iWIaAJsfgA98dyCIrLPu_Eiwh3Bxmmzg&sz=w800">
+        <img src="https://drive.google.com/thumbnail?id=1iWIaAJsfgA98dyCIrLPu_Eiwh3Bxmmzg&sz=w400" alt="Thumbnail Foto 1">
+      </button>
+
+      <button class="pplt-thumb" type="button"
+        data-title="Penerimaan Mahasiswa PPL Terbimbing"
+        data-alt="Galeri PPL Terbimbing"
+        data-full="https://drive.google.com/file/d/1usYrXlJlgkIu_GqFqK3Cfa1-OJdE5CM-/view?usp=drive_link"
+        data-thumb="https://drive.google.com/thumbnail?id=1usYrXlJlgkIu_GqFqK3Cfa1-OJdE5CM-&sz=w800">
+        <img src="https://drive.google.com/thumbnail?id=1usYrXlJlgkIu_GqFqK3Cfa1-OJdE5CM-&sz=w400" alt="Thumbnail Foto 2">
+      </button>
+
+      <button class="pplt-thumb" type="button"
+        data-title="Apel Pagi Bersama di Sekolah"
+        data-alt="Galeri PPL Terbimbing"
+        data-full="https://drive.google.com/file/d/1MS6QR0dZZ6CXFwsa_PFepVuLcuO2HE3q/view?usp=drive_link"
+        data-thumb="https://drive.google.com/thumbnail?id=1MS6QR0dZZ6CXFwsa_PFepVuLcuO2HE3q&sz=w800">
+        <img src="https://drive.google.com/thumbnail?id=1MS6QR0dZZ6CXFwsa_PFepVuLcuO2HE3q&sz=w400" alt="Thumbnail Foto 3">
+      </button>
+
+      <button class="pplt-thumb" type="button"
+        data-title="Wawancara Bersama Wakasek Kurikulum"
+        data-alt="Galeri PPL Terbimbing"
+        data-full="https://drive.google.com/file/d/1Bc8VoqNtMelgiG-hWvo-9YDEh5WaBKXd/view?usp=drive_link"
+        data-thumb="https://drive.google.com/thumbnail?id=1Bc8VoqNtMelgiG-hWvo-9YDEh5WaBKXd&sz=w800">
+        <img src="https://drive.google.com/thumbnail?id=1Bc8VoqNtMelgiG-hWvo-9YDEh5WaBKXd&sz=w400" alt="Thumbnail Foto 4">
+      </button>
+
+      <button class="pplt-thumb" type="button"
+        data-title="Membimbing Tadarus Siswa"
+        data-alt="Galeri PPL Terbimbing"
+        data-full="https://drive.google.com/file/d/128lxw-OphOz_LPPBVTOgg7S8KmdWJosH/view?usp=drive_link"
+        data-thumb="https://drive.google.com/thumbnail?id=128lxw-OphOz_LPPBVTOgg7S8KmdWJosH&sz=w800">
+        <img src="https://drive.google.com/thumbnail?id=128lxw-OphOz_LPPBVTOgg7S8KmdWJosH&sz=w400" alt="Thumbnail Foto 5">
+      </button>
+
+      <button class="pplt-thumb" type="button"
+        data-title="Diskusi Bersama DPL"
+        data-alt="Galeri PPL Terbimbing"
+        data-full="https://drive.google.com/file/d/1LhNjEzjhiQLqHWVm882A9Phr4P8pApIP/view?usp=drive_link"
+        data-thumb="https://drive.google.com/thumbnail?id=1LhNjEzjhiQLqHWVm882A9Phr4P8pApIP&sz=w800">
+        <img src="https://drive.google.com/thumbnail?id=1LhNjEzjhiQLqHWVm882A9Phr4P8pApIP&sz=w400" alt="Thumbnail Foto 6">
+      </button>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <div>
+    © 2026 Muhammad Farhan Said
+  </div>
+  <div style="text-align:center; color:rgba(249,245,239,0.3);">
+    Universitas Halu Oleo · Pendidikan Profesi Guru
+  </div>
+  <div>
+    Dibimbing oleh <a href="#">Dra. Mikarna Haryani, M.Pd.</a> &amp; <a href="#">Dr. Hafiludin Samparadja, S.Pd., M.Pd.</a>
+  </div>
+</footer>
+
+
+<script>
+  // Global states for filters
+  let currentCycle = 's1';
+  let currentType = 'rpp';
+
+  // Function to switch between cycles
+  function selectCycle(cycle, btn) {
+    currentCycle = cycle;
+    // Reset active class on all cycle tabs
+    document.querySelectorAll('.cycle-tab').forEach(t => t.classList.remove('active'));
+    // Add active class to clicked button
+    btn.classList.add('active');
+    // Update panel visibility
+    updateArtefakPanels();
+  }
+
+  // Function to switch between artifact types
+  function selectType(type, btn) {
+    currentType = type;
+    // Reset active class on all artefact tabs
+    document.querySelectorAll('.artefak-tab').forEach(t => t.classList.remove('active'));
+    // Add active class to clicked button
+    btn.classList.add('active');
+    // Update panel visibility
+    updateArtefakPanels();
+  }
+
+  // Combined logic to display exact target panel
+  function updateArtefakPanels() {
+    // Hide all panels
+    document.querySelectorAll('.artefak-panel').forEach(p => p.classList.remove('active'));
+    
+    // Generate the specific combination ID
+    const targetId = `panel-${currentCycle}-${currentType}`;
+    const targetPanel = document.getElementById(targetId);
+    
+    if (targetPanel) {
+      targetPanel.classList.add('active');
+    }
+  }
+
+
+  // PPL gallery viewer
+  const ppltThumbs = document.querySelectorAll('.pplt-thumb');
+  const ppltMainImg = document.getElementById('ppltMainImg');
+  const ppltMainLink = document.getElementById('ppltMainLink');
+  const ppltMainTitle = document.getElementById('ppltMainTitle');
+  const ppltMainCaption = document.getElementById('ppltMainCaption');
+
+  function setPpltGallery(button) {
+    if (!button) return;
+    const full = button.dataset.full;
+    const thumb = button.dataset.thumb;
+    const title = button.dataset.title || 'Foto';
+    const alt = button.dataset.alt || title;
+
+    if (ppltMainImg && thumb) {
+      ppltMainImg.src = thumb;
+      ppltMainImg.alt = alt;
+    }
+    if (ppltMainLink && full) {
+      ppltMainLink.href = full;
+    }
+    if (ppltMainTitle) ppltMainTitle.textContent = title;
+    if (ppltMainCaption) ppltMainCaption.textContent = alt;
+
+    ppltThumbs.forEach(t => t.classList.toggle('active', t === button));
+  }
+
+  ppltThumbs.forEach(btn => {
+    btn.addEventListener('click', () => setPpltGallery(btn));
+  });
+
+  if (ppltThumbs.length) {
+    setPpltGallery(ppltThumbs[0]);
+  }
+
+  // Navigation scroll effect
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  // Active nav link on scroll
+  const sections = document.querySelectorAll('section[id], div[id]');
+  const navLinks = document.querySelectorAll('nav a[data-section]');
+
+  const observerOptions = {
+    root: null,
+    rootMargin: '-20% 0px -70% 0px',
+    threshold: 0
+  };
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(link => {
+          link.classList.toggle('active', link.dataset.section === entry.target.id);
+        });
+      }
+    });
+  }, observerOptions);
+
+  sections.forEach(s => observer.observe(s));
+
+  // Mobile menu toggle
+  function toggleMenu() {
+    document.getElementById('navLinks').classList.toggle('open');
+  }
+
+  // Scroll reveal for elements
+  const revealEls = document.querySelectorAll('.fade-in');
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  revealEls.forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    revealObserver.observe(el);
+  });
+</script>
+</body>
+</html>
